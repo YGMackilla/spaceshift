@@ -495,10 +495,9 @@ fs.writeFileSync(
   <main>
     <section class="kdp-banner">
       <div>
-        <h2>The 30-Minute Renter Glow-Up (Book &amp; Planner)</h2>
+        <h2>The 30-Minute Renter Glow-Up Book &amp; Planner: Coming Soon</h2>
         <p>Deposit-safe room resets, zero-drill hacks, and a printable move-in/move-out checklist to protect your security deposit.</p>
       </div>
-      <a class="btn btn-light" href="https://www.amazon.com/s?k=renter+friendly+apartment+decor+planner&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Get the Book on Amazon</a>
     </section>
     <h2 class="section-title">14 Deposit-Safe Room Reset Guides</h2>
     <div class="grid">
