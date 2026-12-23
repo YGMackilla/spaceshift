@@ -194,5 +194,35 @@
     <p style="margin: 6px 0;">As an Amazon Associate, I earn from qualifying purchases.</p>
     <p><a href="../index.html">Home</a> <a href="../about.html">About</a> <a href="../privacy.html">Privacy &amp; Disclosure</a></p>
   </footer>
+<style>
+  .progress-wrap { background: #e6e1d6; border-radius: 999px; height: 8px; margin: 10px 0 14px; overflow: hidden; }
+  .progress-fill { background: #2d4a38; height: 100%; width: 0%; transition: width 0.2s ease; }
+  .progress-label { font-size: 0.8rem; font-weight: 700; color: #2d4a38; margin-bottom: 4px; }
+  .steps-box li { cursor: pointer; padding: 6px 8px; border-radius: 8px; transition: background 0.15s; list-style-position: inside; }
+  .steps-box li:hover { background: rgba(45, 74, 56, 0.08); }
+  .steps-box li.done { text-decoration: line-through; opacity: 0.55; }
+</style>
+<script>
+  document.querySelectorAll('.steps-box').forEach(box => {
+    const items = box.querySelectorAll('li');
+    if (!items.length) return;
+    const label = document.createElement('div');
+    label.className = 'progress-label';
+    const wrap = document.createElement('div');
+    wrap.className = 'progress-wrap';
+    const fill = document.createElement('div');
+    fill.className = 'progress-fill';
+    wrap.appendChild(fill);
+    const h2 = box.querySelector('h2');
+    if (h2) { h2.after(wrap); h2.after(label); }
+    const update = () => {
+      const done = box.querySelectorAll('li.done').length;
+      label.textContent = `Tap steps to check off: ${done} / ${items.length} complete`;
+      fill.style.width = `${Math.round((done / items.length) * 100)}%`;
+    };
+    items.forEach(li => li.addEventListener('click', () => { li.classList.toggle('done'); update(); }));
+    update();
+  });
+</script>
 </body>
 </html>
