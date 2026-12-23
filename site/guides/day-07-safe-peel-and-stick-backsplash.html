@@ -224,5 +224,42 @@
     update();
   });
 </script>
+<style>
+  .step-cycler { background: #fff; border: 2px solid #1a211d; border-radius: 14px; padding: 20px; margin-top: 12px; box-shadow: 4px 4px 0 #1a211d; }
+  .step-counter { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #2d4a38; margin-bottom: 8px; }
+  .step-text { font-size: 1.05rem; font-weight: 600; color: #1a211d; min-height: 54px; margin-bottom: 16px; }
+  .step-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .step-btn { background: #2d4a38; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+</style>
+<script>
+  document.querySelectorAll('.steps-box').forEach(box => {
+    const ol = box.querySelector('ol');
+    const items = Array.from(box.querySelectorAll('li'));
+    if (!ol || !items.length) return;
+    ol.style.display = 'none';
+    let idx = 0;
+    const cycler = document.createElement('div');
+    cycler.className = 'step-cycler';
+    cycler.innerHTML = `<div class="step-counter"></div><div class="step-text"></div><div class="step-nav"><button class="step-btn" data-dir="-1">? Prev</button><button class="step-btn" data-dir="1">Next Step ?</button></div>`;
+    ol.after(cycler);
+    const counter = cycler.querySelector('.step-counter');
+    const text = cycler.querySelector('.step-text');
+    const [prev, next] = cycler.querySelectorAll('button');
+    const fill = box.querySelector('.progress-fill');
+    const label = box.querySelector('.progress-label');
+    const render = () => {
+      counter.textContent = `Step ${idx + 1} of ${items.length}`;
+      text.textContent = items[idx].textContent;
+      prev.disabled = idx === 0;
+      next.disabled = idx === items.length - 1;
+      if (fill) fill.style.width = `${Math.round(((idx + 1) / items.length) * 100)}%`;
+      if (label) label.textContent = `Step ${idx + 1} / ${items.length}`;
+    };
+    prev.onclick = () => { if (idx > 0) { idx--; render(); } };
+    next.onclick = () => { if (idx < items.length - 1) { idx++; render(); } };
+    render();
+  });
+</script>
 </body>
 </html>
