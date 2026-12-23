@@ -261,5 +261,11 @@
     render();
   });
 </script>
+<style>
+  .steps-box ol { display: grid !important; gap: 14px; list-style: none; padding-left: 0 !important; counter-reset: step; }
+  .steps-box li { counter-increment: step; position: relative; padding: 12px 14px 12px 48px !important; background: #fff; border: 1.5px solid #1a211d; border-radius: 12px; box-shadow: 3px 3px 0 #1a211d; text-decoration: none !important; opacity: 1 !important; cursor: default !important; }
+  .steps-box li::before { content: counter(step); position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: #2d4a38; color: #fff; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+  .step-cycler, .progress-wrap, .progress-label { display: none !important; }
+</style>
 </body>
 </html>
