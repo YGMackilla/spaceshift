@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deposit-Safe Small-Space Upgrades | Renter Glow-Up</title>
+  <style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #1f2421;
+    --muted: #5c645e;
+    --accent: #3d5a45;
+    --accent-hover: #2e4534;
+    --border: #e4e0d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { font-weight: 800; color: var(--accent); text-decoration: none; font-size: 1.05rem; }
+  .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); }
+  header {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 20px 28px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: #e6ebe7;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 2.15rem; line-height: 1.18; margin-bottom: 12px; }
+  header p { color: var(--muted); max-width: 620px; margin: 0 auto 18px; }
+  .disclosure {
+    font-size: 12px;
+    color: var(--muted);
+    background: #efece6;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
+  .kdp-banner {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .kdp-banner h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .kdp-banner p { color: #dce5de; max-width: 540px; font-size: 0.95rem; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn-light { background: #fff; color: var(--accent); }
+  .btn-light:hover { background: #eef2ef; }
+  .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-outline:hover { background: #e6ebe7; }
+  .section-title { font-size: 1.3rem; margin-bottom: 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .card h3 { font-size: 1.05rem; margin: 4px 0 8px; line-height: 1.3; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .card p { font-size: 0.9rem; color: var(--muted); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .article-wrap {
+    max-width: 720px;
+    margin: 32px auto 64px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+  }
+  .article-wrap h1 { font-size: 1.85rem; margin: 10px 0 14px; }
+  .article-wrap p { margin-bottom: 16px; color: #2b302d; }
+  .steps-box {
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    padding: 18px 20px;
+    border-radius: 8px;
+    margin: 22px 0;
+  }
+  .steps-box h2 { font-size: 1.05rem; margin-bottom: 10px; color: var(--accent); }
+  .steps-box ol { padding-left: 20px; }
+  .steps-box li { margin-bottom: 8px; font-size: 0.95rem; }
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">Renter Glow-Up</a>
+      <div class="nav-links">
+        <a href="./index.html">Guides</a>
+        <a href="./about.html">About</a>
+        <a href="./privacy.html">Disclosure &amp; Privacy</a>
+      </div>
+    </div>
+  </nav>
+  
+  <header>
+    <div class="badge">@renterglowup • Zero-Drill Upgrades</div>
+    <h1>Small-Space Upgrades for Renters</h1>
+    <p>No renovation. No landlord drama. No regrets. Every guide here takes under 30 minutes, protects your security deposit, and packs up when you move.</p>
+    <div class="disclosure">As an Amazon Associate, I earn from qualifying purchases.</div>
+  </header>
+  <main>
+    <section class="kdp-banner">
+      <div>
+        <h2>The 30-Minute Renter Glow-Up (Book &amp; Planner)</h2>
+        <p>Deposit-safe room resets, zero-drill hacks, and a printable move-in/move-out checklist to protect your security deposit.</p>
+      </div>
+      <a class="btn btn-light" href="https://www.amazon.com/s?k=renter+friendly+apartment+decor+planner&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Get the Book on Amazon</a>
+    </section>
+    <h2 class="section-title">14 Deposit-Safe Room Reset Guides</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 1 • Lighting • 2 min</div>
+          <h3><a href="guides/day-01-boob-light-fix.html">How I Hid My Ugly Rental "Boob Light" in 2 Minutes (Zero Wiring)</a></h3>
+          <p>Every apartment I have ever rented came with at least two harsh overhead dome lights. Here is the 2-minute clip-on workaround that changes the entire room.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-01-boob-light-fix.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=clip+on+drum+lampshade+for+ceiling+light&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 2 • Kitchen • 4 min</div>
+          <h3><a href="guides/day-02-under-cabinet-kitchen-glow.html">The 4-Minute Under-Cabinet Glow That Fixed My Dark Rental Kitchen</a></h3>
+          <p>Overhead kitchen lights always cast a shadow right over your cutting board. These rechargeable magnetic LED bars fix it without a single cord or screw.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-02-under-cabinet-kitchen-glow.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=rechargeable+magnetic+under+cabinet+led+lights&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 3 • Storage • 10 min</div>
+          <h3><a href="guides/day-03-fridge-gap-cart.html">Stop Wasting the 6-Inch Gap Next to Your Apartment Fridge</a></h3>
+          <p>Zero pantry space? Measure that dusty 6-inch strip beside your fridge—a slim rolling cart turns dead space into a 20-bottle spice and oil pantry.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-03-fridge-gap-cart.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=slim+rolling+storage+cart+6+inch&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 4 • Windows • 10 min</div>
+          <h3><a href="guides/day-04-no-drill-curtains.html">How to Hide Ugly Rental Blinds Without Touching a Drill</a></h3>
+          <p>You do not have to take down your landlord’s plastic mini blinds—just layer lightweight sheer curtains right over them with a heavy-duty tension rod.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-04-no-drill-curtains.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=heavy+duty+no+drill+tension+rod&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 5 • Bathroom • 10 min</div>
+          <h3><a href="guides/day-05-bathroom-counter-reset.html">The 10-Minute Bathroom Reset That Ends the "Dorm Sink" Look</a></h3>
+          <p>Mismatched plastic soap and lotion bottles make a tiny bathroom feel twice as cluttered. One quick swap calms the entire counter.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-05-bathroom-counter-reset.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=amber+soap+dispenser+set+shatterproof&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 6 • Illusion • 2 min</div>
+          <h3><a href="guides/day-06-mirror-light-bounce.html">The $0 Mirror Trick That Makes a Dark Rental Look Twice as Bright</a></h3>
+          <p>Before buying a single lamp, move your full-length mirror directly across from your nearest window. Instant daylight bounce with zero nails.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-06-mirror-light-bounce.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=leaning+full+length+mirror&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 7 • Kitchen • 25 min</div>
+          <h3><a href="guides/day-07-safe-peel-and-stick-backsplash.html">Stop Sticking Peel-and-Stick Tile Directly to Rental Drywall (Do This Instead)</a></h3>
+          <p>Peel-and-stick tile can rip landlord paint right off the wall. Put wide painter’s tape down first so it holds strong and peels off clean.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-07-safe-peel-and-stick-backsplash.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=peel+and+stick+backsplash+tile+renter+friendly&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 8 • Living Room • 5 min</div>
+          <h3><a href="guides/day-08-hide-tv-desk-cords.html">Hide Every TV and Desk Cord in 5 Minutes (No Wall Adhesive)</a></h3>
+          <p>Nothing kills a cozy living room faster than a tangle of black wires. A fabric cable sleeve bundles everything cleanly without touching the drywall.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-08-hide-tv-desk-cords.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=fabric+cable+management+sleeve&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 9 • Bedroom • 2 min</div>
+          <h3><a href="guides/day-09-no-nightstand-bedside-tray.html">No Room for a Nightstand? Try This Clamp-On Bedside Tray</a></h3>
+          <p>When your bed barely fits between the wall and the closet door, a clamp-on bedside shelf gives you a sturdy spot for your phone and water with zero floor space.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-09-no-nightstand-bedside-tray.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=clamp+on+bedside+shelf+tray&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 10 • Walls • 15 min</div>
+          <h3><a href="guides/day-10-no-nail-gallery-wall.html">Build a No-Nail Gallery Wall That Won’t Cost Your Deposit</a></h3>
+          <p>Stop living with blank white apartment walls. Velcro-style picture hanging strips hold lightweight frames securely and peel off clean.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-10-no-nail-gallery-wall.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=command+picture+hanging+strips&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 11 • Flooring • 10 min</div>
+          <h3><a href="guides/day-11-hide-ugly-rental-carpet.html">How to Hide Stained Beige Rental Carpet in 10 Minutes</a></h3>
+          <p>You cannot rip out landlord carpet, so cover 70% of it with a flat-weave washable rug anchored under your bed or couch legs.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-11-hide-ugly-rental-carpet.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=washable+flat+weave+area+rug&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 12 • Storage • 5 min</div>
+          <h3><a href="guides/day-12-behind-the-door-storage.html">Use the Dead Space Behind Your Bedroom Door</a></h3>
+          <p>Closet bursting? A padded over-the-door organizer adds 20+ pounds of hidden storage without scratching landlord paint.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-12-behind-the-door-storage.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=padded+over+the+door+organizer&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 13 • Lighting • 3 min</div>
+          <h3><a href="guides/day-13-cozy-bedroom-lighting.html">Retire the "Big Light" in Your Bedroom in 3 Minutes</a></h3>
+          <p>One warm 2700K plug-in lamp in a dark corner + a smart plug changes your entire evening mood—zero rewiring.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-13-cozy-bedroom-lighting.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=rice+paper+table+lamp+warm+light&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Day 14 • Entryway • 15 min</div>
+          <h3><a href="guides/day-14-renter-entryway-drop-zone.html">The 15-Minute Renter Entryway Drop Zone</a></h3>
+          <p>Stop tripping over shoes the second you walk in. A slim freestanding shoe rack + one Command key hook packs up in 5 minutes on move-out day.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline" href="guides/day-14-renter-entryway-drop-zone.html">Read Guide</a>
+          <a class="btn" href="https://www.amazon.com/s?k=slim+freestanding+entryway+shoe+rack&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <p><strong>@renterglowup</strong> • renterglowup.site</p>
+    <p style="margin: 6px 0;">As an Amazon Associate, I earn from qualifying purchases.</p>
+    <p><a href="./index.html">Home</a> <a href="./about.html">About</a> <a href="./privacy.html">Privacy &amp; Disclosure</a></p>
+  </footer>
+</body>
+</html>

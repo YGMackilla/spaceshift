@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The $0 Mirror Trick That Makes a Dark Rental Look Twice as Bright | Renter Glow-Up</title>
+  <style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #1f2421;
+    --muted: #5c645e;
+    --accent: #3d5a45;
+    --accent-hover: #2e4534;
+    --border: #e4e0d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { font-weight: 800; color: var(--accent); text-decoration: none; font-size: 1.05rem; }
+  .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); }
+  header {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 20px 28px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: #e6ebe7;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 2.15rem; line-height: 1.18; margin-bottom: 12px; }
+  header p { color: var(--muted); max-width: 620px; margin: 0 auto 18px; }
+  .disclosure {
+    font-size: 12px;
+    color: var(--muted);
+    background: #efece6;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
+  .kdp-banner {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .kdp-banner h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .kdp-banner p { color: #dce5de; max-width: 540px; font-size: 0.95rem; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn-light { background: #fff; color: var(--accent); }
+  .btn-light:hover { background: #eef2ef; }
+  .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-outline:hover { background: #e6ebe7; }
+  .section-title { font-size: 1.3rem; margin-bottom: 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .card h3 { font-size: 1.05rem; margin: 4px 0 8px; line-height: 1.3; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .card p { font-size: 0.9rem; color: var(--muted); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .article-wrap {
+    max-width: 720px;
+    margin: 32px auto 64px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+  }
+  .article-wrap h1 { font-size: 1.85rem; margin: 10px 0 14px; }
+  .article-wrap p { margin-bottom: 16px; color: #2b302d; }
+  .steps-box {
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    padding: 18px 20px;
+    border-radius: 8px;
+    margin: 22px 0;
+  }
+  .steps-box h2 { font-size: 1.05rem; margin-bottom: 10px; color: var(--accent); }
+  .steps-box ol { padding-left: 20px; }
+  .steps-box li { margin-bottom: 8px; font-size: 0.95rem; }
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">Renter Glow-Up</a>
+      <div class="nav-links">
+        <a href="../index.html">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Disclosure &amp; Privacy</a>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="article-wrap">
+    <div class="card-tag">Day 6 • Illusion • Install Time: 2 min</div>
+    <h1>The $0 Mirror Trick That Makes a Dark Rental Look Twice as Bright</h1>
+    <div class="disclosure" style="margin-bottom: 20px;">As an Amazon Associate, I earn from qualifying purchases.</div>
+      <p>Not every apartment upgrade needs a shopping cart. If your hallway or bedroom only gets one small window, chances are a dark corner is eating up all the natural light.</p>
+      <p>Try leaning a full-length mirror directly opposite—or at a slight angle across from—your brightest window. It acts like a second window, bouncing daylight deeper into the room and tricking your eye into seeing extra square footage.</p>
+      <p>Zero nails, zero wall anchors, and if you already own a leaning mirror, it costs literally $0.</p>
+    <div class="steps-box">
+      <h2>Quick 3-Step Reset (100% Deposit-Safe)</h2>
+      <ol>
+          <li>Identify the wall that gets direct daylight from your nearest window.</li>
+          <li>Place a sturdy leaning full-length mirror on the opposite wall (use a non-slip rug pad underneath on slick floors).</li>
+          <li>Angle it slightly toward the darkest corner of the room to bounce light where you need it.</li>
+      </ol>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+      <a class="btn" href="https://www.amazon.com/s?k=leaning+full+length+mirror&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Leaning Full-Length Mirrors on Amazon</a>
+      <a class="btn btn-outline" href="../index.html">&larr; Back to All 14 Guides</a>
+    </div>
+  </main>
+  <footer>
+    <p><strong>@renterglowup</strong> • renterglowup.site</p>
+    <p style="margin: 6px 0;">As an Amazon Associate, I earn from qualifying purchases.</p>
+    <p><a href="../index.html">Home</a> <a href="../about.html">About</a> <a href="../privacy.html">Privacy &amp; Disclosure</a></p>
+  </footer>
+</body>
+</html>
