@@ -1,3 +1,5 @@
+// Builds every page except music-duration.html. Run from the repo root: node site/build-site.mjs
+// To add a guide: add a post below and its photos as img/day-NN.webp (960px) and img/day-NN-s.webp (420px).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -11,6 +13,8 @@ const posts = [
   {
     slug: 'day-01-boob-light-fix',
     day: 'Day 1',
+    name: 'The ceiling light',
+    alt: 'Cream linen drum shade glowing over a flush ceiling light',
     category: 'Lighting',
     time: '2 min',
     title: 'How I Hid My Ugly Rental "Boob Light" in 2 Minutes (Zero Wiring)',
@@ -31,6 +35,8 @@ const posts = [
   {
     slug: 'day-02-under-cabinet-kitchen-glow',
     day: 'Day 2',
+    name: 'Kitchen glow',
+    alt: 'Warm light bar under a kitchen cabinet, shining on a cutting board',
     category: 'Kitchen',
     time: '4 min',
     title: 'The 4-Minute Under-Cabinet Glow That Fixed My Dark Rental Kitchen',
@@ -51,6 +57,8 @@ const posts = [
   {
     slug: 'day-03-fridge-gap-cart',
     day: 'Day 3',
+    name: 'The fridge gap',
+    alt: 'Slim white rolling cart of oils and spices beside a fridge',
     category: 'Storage',
     time: '10 min',
     title: 'Stop Wasting the 6-Inch Gap Next to Your Apartment Fridge',
@@ -71,6 +79,8 @@ const posts = [
   {
     slug: 'day-04-no-drill-curtains',
     day: 'Day 4',
+    name: 'No-drill curtains',
+    alt: 'Sheer white curtains on a tension rod, hung over mini blinds',
     category: 'Windows',
     time: '10 min',
     title: 'How to Hide Ugly Rental Blinds Without Touching a Drill',
@@ -91,6 +101,8 @@ const posts = [
   {
     slug: 'day-05-bathroom-counter-reset',
     day: 'Day 5',
+    name: 'Bathroom reset',
+    alt: 'Two amber pump bottles on a wooden tray by a bathroom sink',
     category: 'Bathroom',
     time: '10 min',
     title: 'The 10-Minute Bathroom Reset That Ends the "Dorm Sink" Look',
@@ -111,6 +123,8 @@ const posts = [
   {
     slug: 'day-06-mirror-light-bounce',
     day: 'Day 6',
+    name: 'The mirror trick',
+    alt: 'Full-length mirror leaning on a wall, reflecting a bright window',
     category: 'Illusion',
     time: '2 min',
     title: 'The $0 Mirror Trick That Makes a Dark Rental Look Twice as Bright',
@@ -131,6 +145,8 @@ const posts = [
   {
     slug: 'day-07-safe-peel-and-stick-backsplash',
     day: 'Day 7',
+    name: 'Safe backsplash',
+    alt: "White peel-and-stick tile going up over blue painter's tape",
     category: 'Kitchen',
     time: '25 min',
     title: 'Stop Sticking Peel-and-Stick Tile Directly to Rental Drywall (Do This Instead)',
@@ -151,6 +167,8 @@ const posts = [
   {
     slug: 'day-08-hide-tv-desk-cords',
     day: 'Day 8',
+    name: 'Hidden cords',
+    alt: 'TV cords bundled in one black fabric sleeve behind a stand leg',
     category: 'Living Room',
     time: '5 min',
     title: 'Hide Every TV and Desk Cord in 5 Minutes (No Wall Adhesive)',
@@ -170,6 +188,8 @@ const posts = [
   {
     slug: 'day-09-no-nightstand-bedside-tray',
     day: 'Day 9',
+    name: 'The bedside tray',
+    alt: 'Wooden tray clamped to a bed frame, holding a glass and a phone',
     category: 'Bedroom',
     time: '2 min',
     title: 'No Room for a Nightstand? Try This Clamp-On Bedside Tray',
@@ -189,6 +209,8 @@ const posts = [
   {
     slug: 'day-10-no-nail-gallery-wall',
     day: 'Day 10',
+    name: 'No-nail gallery',
+    alt: 'Six framed prints in a grid above a sofa',
     category: 'Walls',
     time: '15 min',
     title: 'Build a No-Nail Gallery Wall That Won’t Cost Your Deposit',
@@ -209,6 +231,8 @@ const posts = [
   {
     slug: 'day-11-hide-ugly-rental-carpet',
     day: 'Day 11',
+    name: 'Carpet cover-up',
+    alt: 'Large terracotta patterned rug covering beige carpet',
     category: 'Flooring',
     time: '10 min',
     title: 'How to Hide Stained Beige Rental Carpet in 10 Minutes',
@@ -228,6 +252,8 @@ const posts = [
   {
     slug: 'day-12-behind-the-door-storage',
     day: 'Day 12',
+    name: 'Behind the door',
+    alt: 'Grey pocket organizer hanging on the back of a white door',
     category: 'Storage',
     time: '5 min',
     title: 'Use the Dead Space Behind Your Bedroom Door',
@@ -247,6 +273,8 @@ const posts = [
   {
     slug: 'day-13-cozy-bedroom-lighting',
     day: 'Day 13',
+    name: 'The bedroom lamp',
+    alt: 'Mushroom lamp glowing on a stool beside a bed at night',
     category: 'Lighting',
     time: '3 min',
     title: 'Retire the "Big Light" in Your Bedroom in 3 Minutes',
@@ -266,6 +294,8 @@ const posts = [
   {
     slug: 'day-14-renter-entryway-drop-zone',
     day: 'Day 14',
+    name: 'The drop zone',
+    alt: 'Slim wooden shoe rack by a front door, keys on a wall hook',
     category: 'Entryway',
     time: '15 min',
     title: 'The 15-Minute Renter Entryway Drop Zone',
@@ -284,292 +314,239 @@ const posts = [
   }
 ];
 
-const baseCss = `
-  :root {
-    --bg: #f7f5f0;
-    --card: #ffffff;
-    --text: #1f2421;
-    --muted: #5c645e;
-    --accent: #3d5a45;
-    --accent-hover: #2e4534;
-    --border: #e4e0d8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-  }
-  nav {
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
-  }
-  .nav-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand { font-weight: 800; color: var(--accent); text-decoration: none; font-size: 1.05rem; }
-  .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
-  .nav-links a:hover { color: var(--accent); }
-  header {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 44px 20px 28px;
-    text-align: center;
-  }
-  .badge {
-    display: inline-block;
-    background: #e6ebe7;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  h1 { font-size: 2.15rem; line-height: 1.18; margin-bottom: 12px; }
-  header p { color: var(--muted); max-width: 620px; margin: 0 auto 18px; }
-  .disclosure {
-    font-size: 12px;
-    color: var(--muted);
-    background: #efece6;
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 8px;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
-  .kdp-banner {
-    background: var(--accent);
-    color: #fff;
-    border-radius: 16px;
-    padding: 28px;
-    margin-bottom: 36px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .kdp-banner h2 { font-size: 1.35rem; margin-bottom: 6px; }
-  .kdp-banner p { color: #dce5de; max-width: 540px; font-size: 0.95rem; }
-  .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 10px 18px;
-    border-radius: 10px;
-    transition: background 0.15s;
-  }
-  .btn:hover { background: var(--accent-hover); }
-  .btn-light { background: #fff; color: var(--accent); }
-  .btn-light:hover { background: #eef2ef; }
-  .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-  .btn-outline:hover { background: #e6ebe7; }
-  .section-title { font-size: 1.3rem; margin-bottom: 16px; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  .card-tag {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-  .card h3 { font-size: 1.05rem; margin: 4px 0 8px; line-height: 1.3; }
-  .card h3 a { color: var(--text); text-decoration: none; }
-  .card h3 a:hover { color: var(--accent); }
-  .card p { font-size: 0.9rem; color: var(--muted); }
-  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .article-wrap {
-    max-width: 720px;
-    margin: 32px auto 64px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px 28px;
-  }
-  .article-wrap h1 { font-size: 1.85rem; margin: 10px 0 14px; }
-  .article-wrap p { margin-bottom: 16px; color: #2b302d; }
-  .steps-box {
-    background: var(--bg);
-    border-left: 4px solid var(--accent);
-    padding: 18px 20px;
-    border-radius: 8px;
-    margin: 22px 0;
-  }
-  .steps-box h2 { font-size: 1.05rem; margin-bottom: 10px; color: var(--accent); }
-  .steps-box ol { padding-left: 20px; }
-  .steps-box li { margin-bottom: 8px; font-size: 0.95rem; }
-  footer {
-    border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 28px 20px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
-`;
+const N = posts.length;
+const SITE = 'https://ygmackilla.github.io/spaceshift';
+const photo = (p, small) => `img/day-${p.day.replace('Day ', '').padStart(2, '0')}${small ? '-s' : ''}.webp`;
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-function layout({ title, root = '.', body }) {
+// One picture cut into strips that sit out of line, the site's signature.
+const slices = (src, alt, n, extra = '') =>
+  `<div class="slices ${extra}" role="img" aria-label="${attr(alt)}" style="--n:${n}">${Array.from({ length: n }, (_, i) => `<span style="--i:${i}"><img src="${src}" alt="" /></span>`).join('')}</div>`;
+
+function layout({ title, description, root = '.', body, head = '', scripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title} | SpaceShift</title>
-  <style>${baseCss}</style>
+  <meta name="description" content="${attr(description)}" />
+  <meta name="theme-color" content="#d4ff00" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="${root}/style.css" />${head}
 </head>
 <body>
   <nav>
-    <div class="nav-inner">
-      <a class="brand" href="${root}/index.html">SpaceShift</a>
-      <div class="nav-links">
-        <a href="${root}/index.html">Guides</a>
-        <a href="${root}/about.html">About</a>
-        <a href="${root}/privacy.html">Disclosure &amp; Privacy</a>
-      </div>
+    <a class="brand" href="${root}/index.html"><span>Space</span><span>Shift</span></a>
+    <div class="nav-links">
+      <a href="${root === '.' && head ? '' : `${root}/index.html`}#guides">Guides</a>
+      <a href="${root}/about.html">About</a>
+      <a href="${root}/privacy.html">Disclosure</a>
     </div>
   </nav>
-  ${body}
+${body}
   <footer>
-    <p><strong>SpaceShift</strong> • ygmackilla.github.io/spaceshift</p>
-    <p style="margin: 6px 0;">${DISCLOSURE}</p>
-    <p><a href="${root}/index.html">Home</a> <a href="${root}/about.html">About</a> <a href="${root}/privacy.html">Privacy &amp; Disclosure</a></p>
-  </footer>
+    <p class="foot-mark" aria-hidden="true"><span>Space</span><span>Shift</span></p>
+    <div class="foot-row">
+      <p>${DISCLOSURE}<br />Photos are AI-generated to show each idea.</p>
+      <p><a href="${root}/index.html">Home</a> <a href="${root}/about.html">About</a> <a href="${root}/privacy.html">Privacy &amp; Disclosure</a></p>
+    </div>
+  </footer>${scripts}
 </body>
-</html>`;
+</html>
+`;
 }
 
-// 1. Index Page
-const cardsHtml = posts.map(p => `
-      <article class="card">
-        <div>
-          <div class="card-tag">${p.day} • ${p.category} • ${p.time}</div>
-          <h3><a href="guides/${p.slug}.html">${p.title}</a></h3>
-          <p>${p.summary}</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/${p.slug}.html">Read Guide</a>
-          <a class="btn" href="${p.productUrl}" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>`).join('\n');
+// 1. Home page. guide-wheel.js builds the wheel from the .card list, so a new post is all it needs.
+const cardsHtml = posts.map((p) => `
+      <article class="card" data-category="${p.category}" data-time="${p.time}">
+        <a class="card-photo" href="guides/${p.slug}.html" tabindex="-1" aria-hidden="true"><img src="${photo(p)}" data-small="${photo(p, true)}" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/${p.slug}.html">${p.name}</a></h3>
+        <p class="card-title">${p.title}</p>
+        <p class="card-meta">${p.category}, ${p.time}<a href="${p.productUrl}" target="_blank" rel="noopener noreferrer" aria-label="Shop ${attr(p.name)} on Amazon">Shop</a></p>
+      </article>`).join('');
+
+const shops = [
+  ['Lighting', 'Clip-on shades, magnetic LEDs and warm lamps', 'renter+friendly+warm+lighting+lamps'],
+  ['Kitchen', '6-inch gap carts and renter-safe backsplashes', 'small+apartment+kitchen+storage+organizer'],
+  ['Storage', 'Tension rods, over-door racks and cord sleeves', 'no+drill+renter+storage+command+strips'],
+  ['Bed and bath', 'Washable rugs, clamp trays and spa dispensers', 'washable+area+rug+small+bedroom+reset'],
+];
+
+const FILTERS = {
+  Lighting: ['Lighting', 'Illusion'],
+  Kitchen: ['Kitchen'],
+  Storage: ['Storage', 'Entryway'],
+  'Bed and bath': ['Bedroom', 'Bathroom'],
+  'Walls and floors': ['Walls', 'Windows', 'Flooring', 'Living Room'],
+};
 
 fs.writeFileSync(
   path.join(siteDir, 'index.html'),
   layout({
-    title: 'Deposit-Safe Small-Space Upgrades',
-    root: '.',
+    title: 'Small-Space Upgrades for Renters',
+    description: `${N} renter-friendly room upgrades. No drill, no renovation, under 30 minutes each, and they all pack up when you move.`,
+    head: `
+  <link rel="stylesheet" href="./guide-wheel.css" />
+  <meta property="og:title" content="SpaceShift: small space, shifted" />
+  <meta property="og:image" content="${SITE}/img/hero-share.jpg" />
+  <link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 860px)" />`,
     body: `
-  <header>
-    <div class="badge">SpaceShift • Zero-Drill Upgrades</div>
-    <h1>Small-Space Upgrades for Renters</h1>
-    <p>No renovation. No landlord drama. No regrets. Every guide here takes under 30 minutes, protects your security deposit, and packs up when you move.</p>
-    <div class="disclosure">${DISCLOSURE}</div>
+  <header class="hero">
+    <h1>Small space, shifted.</h1>
+    ${slices('img/hero.webp', 'A figure in a black suit sits in a bare rental room with a paper lantern for a head', 7).replace(/<img src="img\/hero\.webp" alt="" \/>/g, '<picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture>')}
+    <div class="hero-foot">
+      <p>Upgrades for renters. No drill, no renovation, no landlord drama. Each one takes under 30 minutes and moves out when you do.</p>
+      <a class="btn" href="#guides">Spin the wheel</a>
+    </div>
   </header>
+
+  <section class="gw" id="guides" aria-labelledby="gw-title">
+    <div class="gw-stage">
+      <div class="gw-side">
+        <h2 id="gw-title">Spin to your next fix</h2>
+        <p class="gw-hint">Scroll or drag the wheel, or <a href="#all-guides">see all ${N}</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <section class="kdp-banner">
-      <div>
-        <h2>The 30-Minute Renter Glow-Up Book &amp; Planner: Coming Soon</h2>
-        <p>Deposit-safe room resets, zero-drill hacks, and a printable move-in/move-out checklist to protect your security deposit.</p>
+    <section class="book-of" id="all-guides">
+      <div class="book-head">
+        <h2>The lookbook</h2>
+        <div class="filter-bar" role="group" aria-label="Filter guides by room">
+          <button class="filter-btn" type="button" aria-pressed="true" data-filter="">All ${N}</button>${Object.entries(FILTERS).map(([k, v]) => `
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="${v.join('|')}">${k}</button>`).join('')}
+        </div>
+      </div>
+      <div class="grid">${cardsHtml}
       </div>
     </section>
-    <h2 class="section-title">14 Deposit-Safe Room Reset Guides</h2>
-    <div class="grid">
-${cardsHtml}
-    </div>
-  </main>`
+
+    <section class="shop">
+      <div class="shop-head">
+        <h2>Shop the room</h2>
+        <p>${DISCLOSURE}</p>
+      </div>
+      <ul>${shops.map(([name, text, q]) => `
+        <li><a href="https://www.amazon.com/s?k=${q}&tag=renterglowup-20" target="_blank" rel="noopener noreferrer"><strong>${name}</strong><span>${text}</span></a></li>`).join('')}
+      </ul>
+    </section>
+
+    <section class="soon">
+      <img src="img/curtain.webp" srcset="img/curtain-m.webp 1200w, img/curtain.webp 2000w" sizes="100vw" alt="A figure wrapped in a sheer curtain that still hangs from its tension rod" width="2000" height="1329" loading="lazy" />
+      <div>
+        <h2>The book is coming</h2>
+        <p>The 30-Minute Renter Glow-Up Book &amp; Planner: deposit-safe room resets, zero-drill hacks, and a printable move-in and move-out checklist.</p>
+      </div>
+    </section>
+  </main>
+`,
+    scripts: `
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      const rooms = btn.dataset.filter ? btn.dataset.filter.split('|') : null;
+      document.querySelectorAll('.grid .card').forEach((card) => {
+        card.hidden = Boolean(rooms) && !rooms.includes(card.dataset.category);
+      });
+    }));
+  </script>
+  <script src="./guide-wheel.js"></script>`,
   })
 );
 
-// 2. 10 Individual Guide Pages
-for (const p of posts) {
-  const parasHtml = p.paragraphs.map(t => `<p>${t}</p>`).join('\n      ');
-  const stepsHtml = p.steps.map(s => `<li>${s}</li>`).join('\n          ');
+// 2. Guide pages
+posts.forEach((p, i) => {
+  const near = (q, label) => q ? `
+      <a href="${q.slug}.html"><img src="../${photo(q, true)}" alt="" width="420" height="420" loading="lazy" /><span>${label}</span><strong>${q.name}</strong></a>` : '';
   fs.writeFileSync(
     path.join(guidesDir, `${p.slug}.html`),
     layout({
       title: p.title,
+      description: p.summary,
       root: '..',
+      head: `
+  <meta property="og:title" content="${attr(p.title)}" />
+  <meta property="og:image" content="${SITE}/${photo(p)}" />`,
       body: `
-  <main class="article-wrap">
-    <div class="card-tag">${p.day} • ${p.category} • Install Time: ${p.time}</div>
-    <h1>${p.title}</h1>
-    <div class="disclosure" style="margin-bottom: 20px;">${DISCLOSURE}</div>
-      ${parasHtml}
-    <div class="steps-box">
-      <h2>Quick 3-Step Reset (100% Deposit-Safe)</h2>
+  <main class="guide">
+    <header class="guide-top">
+      <div>
+        <p class="guide-meta">${p.day}. ${p.category}, install time ${p.time}</p>
+        <h1>${p.title}</h1>
+        <p class="disclosure">${DISCLOSURE}</p>
+      </div>
+      ${slices(`../${photo(p)}`, p.alt, 5)}
+    </header>
+    <div class="guide-text">
+      ${p.paragraphs.map((t) => `<p>${t}</p>`).join('\n      ')}
+    </div>
+    <section class="steps">
+      <h2>Three steps</h2>
       <ol>
-          ${stepsHtml}
+        ${p.steps.map((s) => `<li>${s}</li>`).join('\n        ')}
       </ol>
-    </div>
-    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
-      <a class="btn" href="${p.productUrl}" target="_blank" rel="noopener noreferrer">${p.productLabel}</a>
-      <a class="btn btn-outline" href="../index.html">&larr; Back to All 14 Guides</a>
-    </div>
-  </main>`
+      <div class="guide-actions">
+        <a class="btn" href="${p.productUrl}" target="_blank" rel="noopener noreferrer">${p.productLabel}</a>
+        <a class="link" href="../index.html#${p.slug}">Back to the wheel</a>
+      </div>
+    </section>
+    <nav class="near" aria-label="More guides">${near(posts[i - 1], 'Previous')}${near(posts[i + 1], 'Next')}
+    </nav>
+  </main>
+`,
     })
   );
-}
+});
 
-// 3. About Page
+// 3. About page
 fs.writeFileSync(
   path.join(siteDir, 'about.html'),
   layout({
     title: 'About',
-    root: '.',
+    description: 'SpaceShift is deposit-safe room upgrades for renters: zero drilling, zero permanent glue, completely reversible.',
     body: `
-  <main class="article-wrap">
-    <div class="card-tag">About SpaceShift</div>
-    <h1>Room Resets That Actually Stick</h1>
-    <p>SpaceShift started with a simple frustration: most home makeover advice assumes you own the walls, have a garage full of power tools, and can afford to leave upgrades behind when a lease ends.</p>
-    <p>Every guide on <strong>ygmackilla.github.io/spaceshift</strong> follows the same deposit-safe rules: zero drilling, zero permanent glue, under 30 minutes to install, and completely reversible on move-out day.</p>
-    <p>Whether you are fixing harsh overhead lighting, rescuing a 6-inch kitchen gap, or hiding ugly rental blinds, our goal is to help your apartment feel like home without risking a dollar of your security deposit.</p>
-    <a class="btn" href="index.html">Browse the 14 Guides</a>
-  </main>`
+  <main class="guide">
+    <header class="guide-top">
+      <div>
+        <h1>Room Resets That Actually Stick</h1>
+      </div>
+      ${slices('img/curtain-m.webp', 'A figure wrapped in a sheer curtain that still hangs from its tension rod', 5)}
+    </header>
+    <div class="guide-text">
+      <p>SpaceShift started with a simple frustration: most home makeover advice assumes you own the walls, have a garage full of power tools, and can afford to leave upgrades behind when a lease ends.</p>
+      <p>Every guide on <strong>ygmackilla.github.io/spaceshift</strong> follows the same deposit-safe rules: zero drilling, zero permanent glue, under 30 minutes to install, and completely reversible on move-out day.</p>
+      <p>Whether you are fixing harsh overhead lighting, rescuing a 6-inch kitchen gap, or hiding ugly rental blinds, our goal is to help your apartment feel like home without risking a dollar of your security deposit.</p>
+      <p><a class="btn" href="index.html#guides">Browse the ${N} guides</a></p>
+    </div>
+  </main>
+`,
   })
 );
 
-// 4. Privacy & Affiliate Disclosure Page
+// 4. Privacy and affiliate disclosure page
 fs.writeFileSync(
   path.join(siteDir, 'privacy.html'),
   layout({
     title: 'Affiliate Disclosure & Privacy Policy',
-    root: '.',
+    description: 'How SpaceShift earns from Amazon links, and what this site does and does not collect.',
     body: `
-  <main class="article-wrap">
-    <div class="card-tag">Transparency</div>
-    <h1>Affiliate Disclosure &amp; Privacy Policy</h1>
-    <p><strong>Amazon Associates Disclosure:</strong> ${DISCLOSURE}</p>
-    <p>When you click a product link on <strong>ygmackilla.github.io/spaceshift</strong> and make a qualifying purchase on Amazon, we may earn a small commission at no extra cost to you. We only feature renter-safe, reversible products that fit our zero-drill guidelines.</p>
-    <p><strong>Privacy:</strong> This static site does not collect, store, or sell personal data. External links to Amazon or Instagram are governed by those platforms' respective privacy policies.</p>
-    <a class="btn btn-outline" href="index.html">&larr; Back to Home</a>
-  </main>`
+  <main class="guide">
+    <header class="guide-top plain">
+      <h1>Affiliate Disclosure &amp; Privacy Policy</h1>
+    </header>
+    <div class="guide-text">
+      <p><strong>Amazon Associates Disclosure:</strong> ${DISCLOSURE}</p>
+      <p>When you click a product link on <strong>ygmackilla.github.io/spaceshift</strong> and make a qualifying purchase on Amazon, we may earn a small commission at no extra cost to you. We only feature renter-safe, reversible products that fit our zero-drill guidelines.</p>
+      <p><strong>Privacy:</strong> This static site does not collect, store, or sell personal data. External links to Amazon or Instagram are governed by those platforms' respective privacy policies.</p>
+      <p><a class="link" href="index.html">Back to home</a></p>
+    </div>
+  </main>
+`,
   })
 );
 

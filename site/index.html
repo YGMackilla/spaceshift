@@ -3,597 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deposit-Safe Small-Space Upgrades | SpaceShift</title>
+  <title>Small-Space Upgrades for Renters | SpaceShift</title>
+  <meta name="description" content="14 renter-friendly room upgrades. No drill, no renovation, under 30 minutes each, and they all pack up when you move." />
+  <meta name="theme-color" content="#d4ff00" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-  :root {
-    --bg: #faf8f4;
-    --card: #ffffff;
-    --text: #1a211d;
-    --muted: #5a635d;
-    --accent: #2d4a38;
-    --accent-hover: #203628;
-    --warm: #c87a4b;
-    --border: #1a211d;
-    --acid: #d4ff00;
-    --shadow-sm: 4px 4px 0 #1a211d;
-    --shadow-md: 7px 7px 0 #1a211d;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: radial-gradient(circle at 50% 0%, #f1ede4 0%, var(--bg) 420px);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
-  }
-  .nav-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand {
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 700;
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
-  }
-  .nav-links { display: flex; gap: 22px; font-size: 0.9rem; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.15s; }
-  .nav-links a:hover { color: var(--accent); }
-  header {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 56px 20px 36px;
-    text-align: center;
-  }
-  .badge {
-    display: inline-block;
-    background: var(--acid);
-    color: #1a211d;
-    border: 1.5px solid #1a211d;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-  }
-  h1 {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: clamp(2rem, 4vw, 2.85rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-    color: var(--text);
-  }
-  header p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; font-size: 1.05rem; }
-  .trust-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 22px;
-    margin: 0 auto 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .disclosure {
-    font-size: 12px;
-    color: var(--muted);
-    background: #efeae0;
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 8px;
-  }
-  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
-  .kdp-banner {
-    background: linear-gradient(135deg, #2d4a38 0%, #1d3225 100%);
-    color: #fff;
-    border-radius: 18px;
-    padding: 32px;
-    margin-bottom: 40px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    box-shadow: var(--shadow-md);
-  }
-  .kdp-banner h2 {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 1.5rem;
-    margin-bottom: 6px;
-  }
-  .kdp-banner p { color: #d8e3dc; max-width: 540px; font-size: 0.95rem; }
-  .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.88rem;
-    padding: 10px 18px;
-    border-radius: 10px;
-    transition: all 0.15s ease;
-  }
-  .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-  .btn-light { background: #fff; color: var(--accent); font-weight: 700; }
-  .btn-light:hover { background: #f3f0e8; }
-  .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid var(--border); }
-  .btn-outline:hover { background: #f3f0e8; border-color: var(--accent); }
-  .section-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .section-title {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 1.5rem;
-    margin: 0;
-  }
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .filter-btn {
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 0;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .card-img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    display: block;
-    background: #efeae0;
-  }
-  .card-body {
-    padding: 18px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-    gap: 14px;
-  }
-  .collections {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-bottom: 42px;
-  }
-  .collection-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    text-decoration: none;
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, border-color 0.18s ease;
-  }
-  .collection-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .collection-card strong { font-size: 0.95rem; color: var(--accent); }
-  .collection-card span { font-size: 0.8rem; color: var(--muted); }
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: #cfc8b8;
-  }
-  .card-tag {
-    display: inline-block;
-    background: #f2f5f3;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-  .card h3 { font-size: 1.05rem; margin: 4px 0 8px; line-height: 1.3; }
-  .card h3 a { color: var(--text); text-decoration: none; }
-  .card h3 a:hover { color: var(--accent); }
-  .card p { font-size: 0.9rem; color: var(--muted); }
-  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .article-wrap {
-    max-width: 720px;
-    margin: 32px auto 64px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px 28px;
-  }
-  .article-wrap h1 { font-size: 1.85rem; margin: 10px 0 14px; }
-  .article-wrap p { margin-bottom: 16px; color: #2b302d; }
-  .steps-box {
-    background: var(--bg);
-    border-left: 4px solid var(--accent);
-    padding: 18px 20px;
-    border-radius: 8px;
-    margin: 22px 0;
-  }
-  .steps-box h2 { font-size: 1.05rem; margin-bottom: 10px; color: var(--accent); }
-  .steps-box ol { padding-left: 20px; }
-  .steps-box li { margin-bottom: 8px; font-size: 0.95rem; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; }
-  }
-  footer {
-    border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 28px 20px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./guide-wheel.css" />
+  <meta property="og:title" content="SpaceShift: small space, shifted" />
+  <meta property="og:image" content="https://ygmackilla.github.io/spaceshift/img/hero-share.jpg" />
+  <link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 860px)" />
 </head>
 <body>
   <nav>
-    <div class="nav-inner">
-      <a class="brand" href="./index.html">SpaceShift</a>
-      <div class="nav-links">
-        <a href="#guides">Guides</a>
-        <a href="./about.html">About</a>
-        <a href="./privacy.html">Disclosure &amp; Privacy</a>
-      </div>
+    <a class="brand" href="./index.html"><span>Space</span><span>Shift</span></a>
+    <div class="nav-links">
+      <a href="#guides">Guides</a>
+      <a href="./about.html">About</a>
+      <a href="./privacy.html">Disclosure</a>
     </div>
   </nav>
-  
-  <header>
-    <div class="badge">SpaceShift • Zero-Drill Upgrades</div>
-    <h1>Small-Space Upgrades for Renters</h1>
-    <p>No renovation. No landlord drama. No regrets. Every guide here takes under 30 minutes, protects your security deposit, and packs up when you move.</p>
-    <div class="trust-bar">
-      <span>✓ 14 Deposit-Safe Guides</span>
-      <span>✓ 0 Drills Needed</span>
-      <span>✓ Under 30 Minutes</span>
-      <span>✓ 100% Reversible</span>
+
+  <header class="hero">
+    <h1>Small space, shifted.</h1>
+    <div class="slices " role="img" aria-label="A figure in a black suit sits in a bare rental room with a paper lantern for a head" style="--n:7"><span style="--i:0"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span><span style="--i:1"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span><span style="--i:2"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span><span style="--i:3"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span><span style="--i:4"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span><span style="--i:5"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span><span style="--i:6"><picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture></span></div>
+    <div class="hero-foot">
+      <p>Upgrades for renters. No drill, no renovation, no landlord drama. Each one takes under 30 minutes and moves out when you do.</p>
+      <a class="btn" href="#guides">Spin the wheel</a>
     </div>
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; margin-bottom:22px;">
-      <a class="btn" href="#guides">Spin the guide wheel ↓</a>
-      <span class="disclosure" style="margin:0;">As an Amazon Associate, I earn from qualifying purchases.</span>
-    </div>
-    <img id="hero-parallax" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80" alt="Warm, cozy small-space apartment living room with deposit-safe lighting and decor" width="1040" height="340" style="width:100%; max-width:960px; height:280px; object-fit:cover; border-radius:18px; box-shadow:0 16px 36px rgba(26,33,29,0.12); display:block; margin:0 auto; will-change:transform;" />
   </header>
+
   <section class="gw" id="guides" aria-labelledby="gw-title">
     <div class="gw-stage">
       <div class="gw-side">
         <h2 id="gw-title">Spin to your next fix</h2>
-        <p class="gw-hint">Scroll or drag to turn the wheel. Tap a picture to jump to it, or <a href="#all-guides">see the full list</a>.</p>
+        <p class="gw-hint">Scroll or drag the wheel, or <a href="#all-guides">see all 14</a>.</p>
       </div>
     </div>
   </section>
-  <main style="padding-top:56px;">
-    <section class="kdp-banner">
-      <div>
-        <h2>The 30-Minute Renter Glow-Up Book &amp; Planner: Coming Soon</h2>
-        <p>Deposit-safe room resets, zero-drill hacks, and a printable move-in/move-out checklist to protect your security deposit.</p>
+
+  <main>
+    <section class="book-of" id="all-guides">
+      <div class="book-head">
+        <h2>The lookbook</h2>
+        <div class="filter-bar" role="group" aria-label="Filter guides by room">
+          <button class="filter-btn" type="button" aria-pressed="true" data-filter="">All 14</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="Lighting|Illusion">Lighting</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="Kitchen">Kitchen</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="Storage|Entryway">Storage</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="Bedroom|Bathroom">Bed and bath</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-filter="Walls|Windows|Flooring|Living Room">Walls and floors</button>
+        </div>
+      </div>
+      <div class="grid">
+      <article class="card" data-category="Lighting" data-time="2 min">
+        <a class="card-photo" href="guides/day-01-boob-light-fix.html" tabindex="-1" aria-hidden="true"><img src="img/day-01.webp" data-small="img/day-01-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-01-boob-light-fix.html">The ceiling light</a></h3>
+        <p class="card-title">How I Hid My Ugly Rental "Boob Light" in 2 Minutes (Zero Wiring)</p>
+        <p class="card-meta">Lighting, 2 min<a href="https://www.amazon.com/s?k=clip+on+drum+lampshade+for+ceiling+light&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop The ceiling light on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Kitchen" data-time="4 min">
+        <a class="card-photo" href="guides/day-02-under-cabinet-kitchen-glow.html" tabindex="-1" aria-hidden="true"><img src="img/day-02.webp" data-small="img/day-02-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-02-under-cabinet-kitchen-glow.html">Kitchen glow</a></h3>
+        <p class="card-title">The 4-Minute Under-Cabinet Glow That Fixed My Dark Rental Kitchen</p>
+        <p class="card-meta">Kitchen, 4 min<a href="https://www.amazon.com/s?k=rechargeable+magnetic+under+cabinet+led+lights&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop Kitchen glow on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Storage" data-time="10 min">
+        <a class="card-photo" href="guides/day-03-fridge-gap-cart.html" tabindex="-1" aria-hidden="true"><img src="img/day-03.webp" data-small="img/day-03-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-03-fridge-gap-cart.html">The fridge gap</a></h3>
+        <p class="card-title">Stop Wasting the 6-Inch Gap Next to Your Apartment Fridge</p>
+        <p class="card-meta">Storage, 10 min<a href="https://www.amazon.com/s?k=slim+rolling+storage+cart+6+inch&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop The fridge gap on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Windows" data-time="10 min">
+        <a class="card-photo" href="guides/day-04-no-drill-curtains.html" tabindex="-1" aria-hidden="true"><img src="img/day-04.webp" data-small="img/day-04-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-04-no-drill-curtains.html">No-drill curtains</a></h3>
+        <p class="card-title">How to Hide Ugly Rental Blinds Without Touching a Drill</p>
+        <p class="card-meta">Windows, 10 min<a href="https://www.amazon.com/s?k=heavy+duty+no+drill+tension+rod&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop No-drill curtains on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Bathroom" data-time="10 min">
+        <a class="card-photo" href="guides/day-05-bathroom-counter-reset.html" tabindex="-1" aria-hidden="true"><img src="img/day-05.webp" data-small="img/day-05-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-05-bathroom-counter-reset.html">Bathroom reset</a></h3>
+        <p class="card-title">The 10-Minute Bathroom Reset That Ends the "Dorm Sink" Look</p>
+        <p class="card-meta">Bathroom, 10 min<a href="https://www.amazon.com/s?k=amber+soap+dispenser+set+shatterproof&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop Bathroom reset on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Illusion" data-time="2 min">
+        <a class="card-photo" href="guides/day-06-mirror-light-bounce.html" tabindex="-1" aria-hidden="true"><img src="img/day-06.webp" data-small="img/day-06-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-06-mirror-light-bounce.html">The mirror trick</a></h3>
+        <p class="card-title">The $0 Mirror Trick That Makes a Dark Rental Look Twice as Bright</p>
+        <p class="card-meta">Illusion, 2 min<a href="https://www.amazon.com/s?k=leaning+full+length+mirror&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop The mirror trick on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Kitchen" data-time="25 min">
+        <a class="card-photo" href="guides/day-07-safe-peel-and-stick-backsplash.html" tabindex="-1" aria-hidden="true"><img src="img/day-07.webp" data-small="img/day-07-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-07-safe-peel-and-stick-backsplash.html">Safe backsplash</a></h3>
+        <p class="card-title">Stop Sticking Peel-and-Stick Tile Directly to Rental Drywall (Do This Instead)</p>
+        <p class="card-meta">Kitchen, 25 min<a href="https://www.amazon.com/s?k=peel+and+stick+backsplash+tile+renter+friendly&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop Safe backsplash on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Living Room" data-time="5 min">
+        <a class="card-photo" href="guides/day-08-hide-tv-desk-cords.html" tabindex="-1" aria-hidden="true"><img src="img/day-08.webp" data-small="img/day-08-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-08-hide-tv-desk-cords.html">Hidden cords</a></h3>
+        <p class="card-title">Hide Every TV and Desk Cord in 5 Minutes (No Wall Adhesive)</p>
+        <p class="card-meta">Living Room, 5 min<a href="https://www.amazon.com/s?k=fabric+cable+management+sleeve&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop Hidden cords on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Bedroom" data-time="2 min">
+        <a class="card-photo" href="guides/day-09-no-nightstand-bedside-tray.html" tabindex="-1" aria-hidden="true"><img src="img/day-09.webp" data-small="img/day-09-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-09-no-nightstand-bedside-tray.html">The bedside tray</a></h3>
+        <p class="card-title">No Room for a Nightstand? Try This Clamp-On Bedside Tray</p>
+        <p class="card-meta">Bedroom, 2 min<a href="https://www.amazon.com/s?k=clamp+on+bedside+shelf+tray&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop The bedside tray on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Walls" data-time="15 min">
+        <a class="card-photo" href="guides/day-10-no-nail-gallery-wall.html" tabindex="-1" aria-hidden="true"><img src="img/day-10.webp" data-small="img/day-10-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-10-no-nail-gallery-wall.html">No-nail gallery</a></h3>
+        <p class="card-title">Build a No-Nail Gallery Wall That Won’t Cost Your Deposit</p>
+        <p class="card-meta">Walls, 15 min<a href="https://www.amazon.com/s?k=command+picture+hanging+strips&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop No-nail gallery on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Flooring" data-time="10 min">
+        <a class="card-photo" href="guides/day-11-hide-ugly-rental-carpet.html" tabindex="-1" aria-hidden="true"><img src="img/day-11.webp" data-small="img/day-11-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-11-hide-ugly-rental-carpet.html">Carpet cover-up</a></h3>
+        <p class="card-title">How to Hide Stained Beige Rental Carpet in 10 Minutes</p>
+        <p class="card-meta">Flooring, 10 min<a href="https://www.amazon.com/s?k=washable+flat+weave+area+rug&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop Carpet cover-up on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Storage" data-time="5 min">
+        <a class="card-photo" href="guides/day-12-behind-the-door-storage.html" tabindex="-1" aria-hidden="true"><img src="img/day-12.webp" data-small="img/day-12-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-12-behind-the-door-storage.html">Behind the door</a></h3>
+        <p class="card-title">Use the Dead Space Behind Your Bedroom Door</p>
+        <p class="card-meta">Storage, 5 min<a href="https://www.amazon.com/s?k=padded+over+the+door+organizer&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop Behind the door on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Lighting" data-time="3 min">
+        <a class="card-photo" href="guides/day-13-cozy-bedroom-lighting.html" tabindex="-1" aria-hidden="true"><img src="img/day-13.webp" data-small="img/day-13-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-13-cozy-bedroom-lighting.html">The bedroom lamp</a></h3>
+        <p class="card-title">Retire the "Big Light" in Your Bedroom in 3 Minutes</p>
+        <p class="card-meta">Lighting, 3 min<a href="https://www.amazon.com/s?k=rice+paper+table+lamp+warm+light&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop The bedroom lamp on Amazon">Shop</a></p>
+      </article>
+      <article class="card" data-category="Entryway" data-time="15 min">
+        <a class="card-photo" href="guides/day-14-renter-entryway-drop-zone.html" tabindex="-1" aria-hidden="true"><img src="img/day-14.webp" data-small="img/day-14-s.webp" alt="" width="960" height="960" loading="lazy" /></a>
+        <h3><a href="guides/day-14-renter-entryway-drop-zone.html">The drop zone</a></h3>
+        <p class="card-title">The 15-Minute Renter Entryway Drop Zone</p>
+        <p class="card-meta">Entryway, 15 min<a href="https://www.amazon.com/s?k=slim+freestanding+entryway+shoe+rack&tag=renterglowup-20" target="_blank" rel="noopener noreferrer" aria-label="Shop The drop zone on Amazon">Shop</a></p>
+      </article>
       </div>
     </section>
-    <div class="section-header" style="margin-bottom: 14px;">
-      <h2 class="section-title">Curated Amazon Shop Collections</h2>
-    </div>
-    <div class="collections">
-      <a class="collection-card" href="https://www.amazon.com/s?k=renter+friendly+warm+lighting+lamps&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">
-        <strong>Cozy Lighting Fixes →</strong>
-        <span>Clip-on shades, magnetic LEDs &amp; warm lamps</span>
-      </a>
-      <a class="collection-card" href="https://www.amazon.com/s?k=small+apartment+kitchen+storage+organizer&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">
-        <strong>Kitchen &amp; Pantry Hacks →</strong>
-        <span>6-inch gap carts &amp; renter-safe backsplashes</span>
-      </a>
-      <a class="collection-card" href="https://www.amazon.com/s?k=no+drill+renter+storage+command+strips&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">
-        <strong>Zero-Drill Storage →</strong>
-        <span>Tension rods, over-door racks &amp; cord sleeves</span>
-      </a>
-      <a class="collection-card" href="https://www.amazon.com/s?k=washable+area+rug+small+bedroom+reset&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">
-        <strong>Bedroom &amp; Bath Resets →</strong>
-        <span>Washable rugs, clamp trays &amp; spa dispensers</span>
-      </a>
-    </div>
-    <div class="section-header" id="all-guides" style="scroll-margin-top:110px;">
-      <h2 class="section-title">14 Deposit-Safe Room Reset Guides</h2>
-      <div class="filter-bar" role="group" aria-label="Filter guides by category">
-        <button class="filter-btn active" data-filter="all">All (14)</button>
-        <button class="filter-btn" data-filter="lighting">Lighting</button>
-        <button class="filter-btn" data-filter="kitchen">Kitchen</button>
-        <button class="filter-btn" data-filter="storage">Storage</button>
-        <button class="filter-btn" data-filter="bedroom">Bedroom</button>
-        <button class="filter-btn" data-filter="walls">Walls &amp; Windows</button>
+
+    <section class="shop">
+      <div class="shop-head">
+        <h2>Shop the room</h2>
+        <p>As an Amazon Associate, I earn from qualifying purchases.</p>
       </div>
-    </div>
-    <div class="grid">
+      <ul>
+        <li><a href="https://www.amazon.com/s?k=renter+friendly+warm+lighting+lamps&tag=renterglowup-20" target="_blank" rel="noopener noreferrer"><strong>Lighting</strong><span>Clip-on shades, magnetic LEDs and warm lamps</span></a></li>
+        <li><a href="https://www.amazon.com/s?k=small+apartment+kitchen+storage+organizer&tag=renterglowup-20" target="_blank" rel="noopener noreferrer"><strong>Kitchen</strong><span>6-inch gap carts and renter-safe backsplashes</span></a></li>
+        <li><a href="https://www.amazon.com/s?k=no+drill+renter+storage+command+strips&tag=renterglowup-20" target="_blank" rel="noopener noreferrer"><strong>Storage</strong><span>Tension rods, over-door racks and cord sleeves</span></a></li>
+        <li><a href="https://www.amazon.com/s?k=washable+area+rug+small+bedroom+reset&tag=renterglowup-20" target="_blank" rel="noopener noreferrer"><strong>Bed and bath</strong><span>Washable rugs, clamp trays and spa dispensers</span></a></li>
+      </ul>
+    </section>
 
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 1 • Lighting • 2 min</div>
-          <h3><a href="guides/day-01-boob-light-fix.html">How I Hid My Ugly Rental "Boob Light" in 2 Minutes (Zero Wiring)</a></h3>
-          <p>Every apartment I have ever rented came with at least two harsh overhead dome lights. Here is the 2-minute clip-on workaround that changes the entire room.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-01-boob-light-fix.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=clip+on+drum+lampshade+for+ceiling+light&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 2 • Kitchen • 4 min</div>
-          <h3><a href="guides/day-02-under-cabinet-kitchen-glow.html">The 4-Minute Under-Cabinet Glow That Fixed My Dark Rental Kitchen</a></h3>
-          <p>Overhead kitchen lights always cast a shadow right over your cutting board. These rechargeable magnetic LED bars fix it without a single cord or screw.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-02-under-cabinet-kitchen-glow.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=rechargeable+magnetic+under+cabinet+led+lights&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 3 • Storage • 10 min</div>
-          <h3><a href="guides/day-03-fridge-gap-cart.html">Stop Wasting the 6-Inch Gap Next to Your Apartment Fridge</a></h3>
-          <p>Zero pantry space? Measure that dusty 6-inch strip beside your fridge—a slim rolling cart turns dead space into a 20-bottle spice and oil pantry.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-03-fridge-gap-cart.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=slim+rolling+storage+cart+6+inch&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 4 • Windows • 10 min</div>
-          <h3><a href="guides/day-04-no-drill-curtains.html">How to Hide Ugly Rental Blinds Without Touching a Drill</a></h3>
-          <p>You do not have to take down your landlord’s plastic mini blinds—just layer lightweight sheer curtains right over them with a heavy-duty tension rod.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-04-no-drill-curtains.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=heavy+duty+no+drill+tension+rod&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 5 • Bathroom • 10 min</div>
-          <h3><a href="guides/day-05-bathroom-counter-reset.html">The 10-Minute Bathroom Reset That Ends the "Dorm Sink" Look</a></h3>
-          <p>Mismatched plastic soap and lotion bottles make a tiny bathroom feel twice as cluttered. One quick swap calms the entire counter.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-05-bathroom-counter-reset.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=amber+soap+dispenser+set+shatterproof&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 6 • Illusion • 2 min</div>
-          <h3><a href="guides/day-06-mirror-light-bounce.html">The $0 Mirror Trick That Makes a Dark Rental Look Twice as Bright</a></h3>
-          <p>Before buying a single lamp, move your full-length mirror directly across from your nearest window. Instant daylight bounce with zero nails.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-06-mirror-light-bounce.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=leaning+full+length+mirror&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 7 • Kitchen • 25 min</div>
-          <h3><a href="guides/day-07-safe-peel-and-stick-backsplash.html">Stop Sticking Peel-and-Stick Tile Directly to Rental Drywall (Do This Instead)</a></h3>
-          <p>Peel-and-stick tile can rip landlord paint right off the wall. Put wide painter’s tape down first so it holds strong and peels off clean.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-07-safe-peel-and-stick-backsplash.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=peel+and+stick+backsplash+tile+renter+friendly&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 8 • Living Room • 5 min</div>
-          <h3><a href="guides/day-08-hide-tv-desk-cords.html">Hide Every TV and Desk Cord in 5 Minutes (No Wall Adhesive)</a></h3>
-          <p>Nothing kills a cozy living room faster than a tangle of black wires. A fabric cable sleeve bundles everything cleanly without touching the drywall.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-08-hide-tv-desk-cords.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=fabric+cable+management+sleeve&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 9 • Bedroom • 2 min</div>
-          <h3><a href="guides/day-09-no-nightstand-bedside-tray.html">No Room for a Nightstand? Try This Clamp-On Bedside Tray</a></h3>
-          <p>When your bed barely fits between the wall and the closet door, a clamp-on bedside shelf gives you a sturdy spot for your phone and water with zero floor space.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-09-no-nightstand-bedside-tray.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=clamp+on+bedside+shelf+tray&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 10 • Walls • 15 min</div>
-          <h3><a href="guides/day-10-no-nail-gallery-wall.html">Build a No-Nail Gallery Wall That Won’t Cost Your Deposit</a></h3>
-          <p>Stop living with blank white apartment walls. Velcro-style picture hanging strips hold lightweight frames securely and peel off clean.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-10-no-nail-gallery-wall.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=command+picture+hanging+strips&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 11 • Flooring • 10 min</div>
-          <h3><a href="guides/day-11-hide-ugly-rental-carpet.html">How to Hide Stained Beige Rental Carpet in 10 Minutes</a></h3>
-          <p>You cannot rip out landlord carpet, so cover 70% of it with a flat-weave washable rug anchored under your bed or couch legs.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-11-hide-ugly-rental-carpet.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=washable+flat+weave+area+rug&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 12 • Storage • 5 min</div>
-          <h3><a href="guides/day-12-behind-the-door-storage.html">Use the Dead Space Behind Your Bedroom Door</a></h3>
-          <p>Closet bursting? A padded over-the-door organizer adds 20+ pounds of hidden storage without scratching landlord paint.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-12-behind-the-door-storage.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=padded+over+the+door+organizer&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 13 • Lighting • 3 min</div>
-          <h3><a href="guides/day-13-cozy-bedroom-lighting.html">Retire the "Big Light" in Your Bedroom in 3 Minutes</a></h3>
-          <p>One warm 2700K plug-in lamp in a dark corner + a smart plug changes your entire evening mood—zero rewiring.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-13-cozy-bedroom-lighting.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=rice+paper+table+lamp+warm+light&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-tag">Day 14 • Entryway • 15 min</div>
-          <h3><a href="guides/day-14-renter-entryway-drop-zone.html">The 15-Minute Renter Entryway Drop Zone</a></h3>
-          <p>Stop tripping over shoes the second you walk in. A slim freestanding shoe rack + one Command key hook packs up in 5 minutes on move-out day.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-outline" href="guides/day-14-renter-entryway-drop-zone.html">Read Guide</a>
-          <a class="btn" href="https://www.amazon.com/s?k=slim+freestanding+entryway+shoe+rack&tag=renterglowup-20" target="_blank" rel="noopener noreferrer">Shop Fix</a>
-        </div>
-      </article>
-    </div>
+    <section class="soon">
+      <img src="img/curtain.webp" srcset="img/curtain-m.webp 1200w, img/curtain.webp 2000w" sizes="100vw" alt="A figure wrapped in a sheer curtain that still hangs from its tension rod" width="2000" height="1329" loading="lazy" />
+      <div>
+        <h2>The book is coming</h2>
+        <p>The 30-Minute Renter Glow-Up Book &amp; Planner: deposit-safe room resets, zero-drill hacks, and a printable move-in and move-out checklist.</p>
+      </div>
+    </section>
   </main>
+
   <footer>
-    <p><strong>SpaceShift</strong> • ygmackilla.github.io/spaceshift</p>
-    <p style="margin: 6px 0;">As an Amazon Associate, I earn from qualifying purchases.</p>
-    <p><a href="./index.html">Home</a> <a href="./about.html">About</a> <a href="./privacy.html">Privacy &amp; Disclosure</a></p>
+    <p class="foot-mark" aria-hidden="true"><span>Space</span><span>Shift</span></p>
+    <div class="foot-row">
+      <p>As an Amazon Associate, I earn from qualifying purchases.<br />Photos are AI-generated to show each idea.</p>
+      <p><a href="./index.html">Home</a> <a href="./about.html">About</a> <a href="./privacy.html">Privacy &amp; Disclosure</a></p>
+    </div>
   </footer>
   <script>
-    const cardImages = [
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80"
-    ];
     const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.grid .card');
-    cards.forEach((card, i) => {
-      const body = document.createElement('div');
-      body.className = 'card-body';
-      while (card.firstChild) body.appendChild(card.firstChild);
-      const img = document.createElement('img');
-      img.className = 'card-img';
-      img.loading = 'lazy';
-      img.alt = body.querySelector('h3')?.textContent || 'SpaceShift guide';
-      img.src = cardImages[i % cardImages.length];
-      card.appendChild(img);
-      card.appendChild(body);
-    });
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          const tag = card.querySelector('.card-tag').textContent.toLowerCase();
-          const show =
-            filter === 'all' ||
-            (filter === 'lighting' && (tag.includes('lighting') || tag.includes('illusion') || tag.includes('kitchen'))) ||
-            (filter === 'kitchen' && (tag.includes('kitchen') || tag.includes('storage') || tag.includes('backsplash'))) ||
-            (filter === 'storage' && (tag.includes('storage') || tag.includes('entryway') || tag.includes('bathroom'))) ||
-            (filter === 'bedroom' && (tag.includes('bedroom') || tag.includes('carpet') || tag.includes('lighting'))) ||
-            (filter === 'walls' && (tag.includes('windows') || tag.includes('walls') || tag.includes('backsplash') || tag.includes('cords')));
-          card.style.display = show ? 'flex' : 'none';
-        });
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      const rooms = btn.dataset.filter ? btn.dataset.filter.split('|') : null;
+      document.querySelectorAll('.grid .card').forEach((card) => {
+        card.hidden = Boolean(rooms) && !rooms.includes(card.dataset.category);
       });
-    });
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const heroImg = document.getElementById('hero-parallax');
-      const kdpBanner = document.querySelector('.kdp-banner');
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        if (heroImg && y < 700) {
-          heroImg.style.transform = `perspective(1000px) translate3d(0, ${y * 0.08}px, 0) scale(${1 + y * 0.00015})`;
-        }
-        if (kdpBanner && y < 900) {
-          kdpBanner.style.transform = `translate3d(0, ${-y * 0.03}px, 0)`;
-        }
-      }, { passive: true });
-    }
+    }));
   </script>
   <script src="./guide-wheel.js"></script>
 </body>
