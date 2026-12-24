@@ -39,7 +39,7 @@
       <div class="gw-disc"><svg viewBox="-100 -100 200 200" fill="none" aria-hidden="true">
         <circle r="98.6" stroke="#fff" stroke-width="1.6"/>
         <circle r="96" stroke="#14162b" stroke-width="1.6" pathLength="150" stroke-dasharray=".12 .88" stroke-dashoffset=".06" opacity=".55"/>
-        <circle r="95.4" stroke="#ff5cab" stroke-width="3" pathLength="15" stroke-dasharray=".03 .97" stroke-dashoffset=".015"/>
+        <circle r="95.4" stroke="#5b2a9e" stroke-width="3" pathLength="15" stroke-dasharray=".03 .97" stroke-dashoffset=".015"/>
         <circle r="70" stroke="#fff" stroke-width=".5" opacity=".7"/><circle r="84" stroke="#fff" stroke-width=".4" opacity=".6"/>
       </svg></div>
       <div class="gw-hub"><img alt=""><img alt=""></div>
@@ -180,7 +180,7 @@
   }
 
   function tick(now) {
-    const dt = Math.min(50, now - before);
+    const dt = Math.max(0, Math.min(50, now - before)); // a frame can be stamped before the turn that asked for it
     before = now;
     shown += (target - shown) * (1 - Math.exp(-dt / 55));
     if (Math.abs(target - shown) < 0.002) shown = target;

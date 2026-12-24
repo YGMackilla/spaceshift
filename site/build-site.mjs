@@ -323,8 +323,8 @@ const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const slices = (src, alt, n, extra = '') =>
   `<div class="slices ${extra}" role="img" aria-label="${attr(alt)}" style="--n:${n}">${Array.from({ length: n }, (_, i) => `<span style="--i:${i}"><img src="${src}" alt="" /></span>`).join('')}</div>`;
 
-const HERO_ALT = 'A bright rental room with a pink inflatable armchair, a fluffy blue rug, a beaded curtain and a CD boombox';
-const BOOK_ALT = 'A pink planner covered in stickers on a fluffy blue rug, with gel pens and CDs';
+const HERO_ALT = 'A bright rental room with a purple inflatable armchair, a fluffy blue rug, a beaded curtain and a CD boombox';
+const BOOK_ALT = 'A purple planner covered in stickers on a fluffy blue rug, with gel pens and CDs';
 
 function layout({ title, description, root = '.', body, head = '', scripts = '' }) {
   return `<!DOCTYPE html>
@@ -334,7 +334,7 @@ function layout({ title, description, root = '.', body, head = '', scripts = '' 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title} | SpaceShift</title>
   <meta name="description" content="${attr(description)}" />
-  <meta name="theme-color" content="#cfe3f8" />
+  <meta name="theme-color" content="#1e4596" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400..800&family=VT323&display=swap" rel="stylesheet" />
@@ -357,6 +357,7 @@ ${body}
       <p><a href="${root}/index.html">Home</a> <a href="${root}/about.html">About</a> <a href="${root}/privacy.html">Privacy &amp; Disclosure</a></p>
     </div>
   </footer>${scripts}
+  <script src="${root}/light.js"></script>
 </body>
 </html>
 `;

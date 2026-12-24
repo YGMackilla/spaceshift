@@ -1,11 +1,13 @@
-/* SpaceShift: a fashion layout with a little year-2000 in it. Cool white, ice blue and ink, hot pink as the accent.
+/* SpaceShift: a fashion layout with a little year-2000 in it. Cool white, deep blue and ink, deep purple as the accent.
    Bodoni Moda for display, Schibsted Grotesk for reading, VT323 only on the small LCD readouts. */
 :root {
   --paper: #f7f8fb;
   --ink: #14162b;
+  --blue: #1e4596;
+  --glow: #4f80da;
   --ice: #cfe3f8;
-  --hot: #ff5cab;
-  --blush: #ffc8e1;
+  --violet: #5b2a9e;
+  --lilac: #a583ec;
   --lcd: #d3e2c4;
   --soft: #50546e;
   --display: "Bodoni Moda", Didot, "Bodoni MT", Georgia, serif;
@@ -37,7 +39,7 @@ body > nav {
 .brand { display: inline-flex; font: 600 1.55rem/1 var(--display); letter-spacing: -0.04em; text-decoration: none; }
 .brand span:last-child, .foot-mark span:last-child { transform: translateY(0.2em); }
 .brand span { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.brand span:last-child { color: #d81f7c; }
+.brand span:last-child { color: var(--violet); }
 .brand:hover span:last-child { transform: none; }
 .nav-links { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 0.95rem; font-weight: 500; }
 .nav-links a { padding: 12px 0; text-decoration: none; }
@@ -54,11 +56,11 @@ body > nav {
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
-.btn:hover { background: var(--hot); color: var(--ink); }
+.btn:hover { background: var(--violet); color: #fff; }
 .link { font-weight: 600; text-underline-offset: 0.25em; }
 
 /* A picture cut into strips. Each strip rests off its line and slides back into place as you scroll. */
-.slices { display: flex; overflow: hidden; background: var(--hot); }
+.slices { display: flex; overflow: hidden; background: var(--violet); }
 .slices span { position: relative; flex: 1; overflow: hidden; margin-right: -0.5px; transform: translateY(var(--o)); }
 .slices span:nth-child(7n + 1) { --o: 7%; }
 .slices span:nth-child(7n + 2) { --o: -4%; }
@@ -77,8 +79,21 @@ body > nav {
 @keyframes shift { from { transform: none; } }
 @keyframes align { to { translate: 0 calc(var(--o) * -1); } }
 
+/* The blue areas. Each one is lit from one side by a soft glow, placed away from small text. */
+.hero, .gw, .soon, .guide-top { background: radial-gradient(circle at var(--lit, 50% 50%), var(--glow), transparent var(--reach, 45vw)) var(--blue); color: #fff; }
+:is(.hero, .gw, .soon, .guide-top) .btn { background: #fff; color: var(--ink); }
+:is(.hero, .gw, .soon, .guide-top) .btn:hover { background: var(--violet); color: #fff; }
+:is(.hero, .gw, .soon, .guide-top) :focus-visible { outline-color: #fff; }
+
+/* With light.js running, each blue area is a lit 3D room and the strips stand in it as solid panels. */
+.hero, .guide-top { position: relative; overflow: hidden; overflow: clip; }
+.light { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.is-lit .slices { gap: clamp(8px, 1.5vw, 24px); padding: clamp(28px, 5vw, 76px) clamp(18px, 4vw, 64px); overflow: visible; background: none; }
+.is-lit .slices span { margin: 0; }
+.is-lit.hero h1, .is-lit .hero-text > *, .is-lit.guide-top > div:first-child { position: relative; z-index: 1; }
+
 /* Home */
-.hero { display: grid; grid-template-columns: 41vw minmax(0, 1fr); background: var(--ice); }
+.hero { display: grid; grid-template-columns: 41vw minmax(0, 1fr); --lit: 41vw 0%; }
 .hero-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 32px 0 40px var(--gutter); }
 .hero h1 { position: relative; z-index: 1; width: 4.2em; margin-left: -0.05em; font-size: min(12vw, 24svh); line-height: 0.84; letter-spacing: -0.055em; pointer-events: none; }
 .hero-text p { max-width: 36ch; margin: clamp(24px, 4vh, 44px) 0 24px; font-size: 1.125rem; }
@@ -91,7 +106,7 @@ body > nav {
 .filter-bar { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .filter-btn { min-height: 44px; border: 0; background: none; color: var(--soft); font: 500 1rem var(--text); cursor: pointer; }
 .filter-btn:hover { color: var(--ink); }
-.filter-btn[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -12px 0 -9px var(--hot); }
+.filter-btn[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -12px 0 -9px var(--violet); }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) clamp(12px, 1.6vw, 28px); }
 .card-photo { display: block; overflow: hidden; background: var(--ice); }
 .card-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -119,30 +134,30 @@ body > nav {
 .shop li a:hover { padding-left: 24px; padding-right: 24px; background: var(--ice); }
 .shop strong { font: italic 400 clamp(2rem, 4.4vw, 4rem)/1 var(--display); letter-spacing: -0.035em; }
 
-.soon { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); background: var(--ice); }
+.soon { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); --lit: 44% 100%; }
 .soon div { align-self: center; padding: 48px var(--gutter); }
 .soon img { order: 1; width: 100%; height: min(82vh, 52vw); object-fit: cover; object-position: 78% 50%; }
 .soon p { margin-top: 24px; max-width: 40ch; }
 
 footer { overflow: hidden; background: var(--ink); color: #fff; }
 .foot-mark { display: flex; justify-content: center; padding: 0.1em 0 0.24em; font: 500 21.6vw/0.95 var(--display); letter-spacing: -0.06em; }
-.foot-mark span:last-child { color: var(--hot); }
+.foot-mark span:last-child { color: var(--lilac); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; padding: 20px var(--gutter) 32px; font-size: 0.95rem; }
 .foot-row a { display: inline-block; padding: 8px 0; margin-right: 20px; text-underline-offset: 0.25em; }
 
 /* Guides, About, Disclosure */
-.guide-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 4vw, 72px); padding: 0 0 0 var(--gutter); background: var(--ice); }
+.guide-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 4vw, 72px); padding: 0 0 0 var(--gutter); --lit: 52% 0%; }
 .guide-top > div:first-child { padding: 32px 0 44px; }
 .guide-top.plain { display: block; padding: 48px var(--gutter); }
 .guide-top h1 { font-variation-settings: "opsz" 20; font-size: clamp(2.5rem, 5.3vw, 5.4rem); letter-spacing: -0.045em; line-height: 0.95; }
 .guide-top .slices { height: calc(100vh - 60px); max-height: 54vw; min-height: 420px; }
-.guide-meta, .gw-meta { display: inline-block; align-self: flex-start; padding: 3px 12px 4px; border-radius: 5px; background: var(--lcd); box-shadow: inset 0 1px 3px rgb(20 22 43 / 0.35); font: 400 1.4rem/1.1 var(--pixel); }
+.guide-meta, .gw-meta { display: inline-block; align-self: flex-start; padding: 3px 12px 4px; border-radius: 5px; background: var(--lcd); color: var(--ink); box-shadow: inset 0 1px 3px rgb(20 22 43 / 0.35); font: 400 1.4rem/1.1 var(--pixel); }
 .guide-meta { margin-bottom: 20px; }
-.disclosure { margin-top: 28px; color: var(--soft); font-size: 0.95rem; }
+.disclosure { margin-top: 28px; font-size: 0.95rem; }
 .guide-text { max-width: 780px; margin-left: auto; padding: clamp(48px, 7vw, 110px) var(--gutter); }
 .guide-text p + p { margin-top: 1.2em; }
 .guide-text p:first-child { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.4; }
-.steps { padding: clamp(40px, 6vw, 96px) var(--gutter); background: var(--blush); }
+.steps { padding: clamp(40px, 6vw, 96px) var(--gutter); background: var(--violet); color: #fff; }
 .steps h2 { font-size: clamp(2.8rem, 7vw, 6.5rem); letter-spacing: -0.05em; }
 .steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); margin: clamp(24px, 4vw, 56px) 0; list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; font-size: 1.125rem; }
@@ -150,7 +165,9 @@ footer { overflow: hidden; background: var(--ink); color: #fff; }
 .steps li:nth-child(2) { translate: 0 36px; }
 .steps li:nth-child(3) { translate: 0 12px; }
 .guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-top: 24px; }
-.steps .btn:hover { background: #fff; }
+.steps .btn { background: #fff; color: var(--ink); }
+.steps .btn:hover { background: var(--ink); color: #fff; }
+.steps :focus-visible { outline-color: #fff; }
 .near { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); padding: clamp(48px, 6vw, 96px) var(--gutter); }
 .near a { text-decoration: none; }
 .near a:only-child { grid-column: 2; }
@@ -168,7 +185,7 @@ footer { overflow: hidden; background: var(--ink); color: #fff; }
 @media (max-width: 860px) {
   .hero { display: flex; flex-direction: column; }
   .hero-text { display: contents; }
-  .hero h1 { margin: 0.14em 0 -0.3em calc(var(--gutter) - 0.05em); font-size: min(24.5vw, 13.5svh); }
+  .hero h1 { margin: 0.14em 0 0.16em calc(var(--gutter) - 0.05em); font-size: min(24.5vw, 13.5svh); }
   .hero .slices { order: 1; --at: 22% 50%; height: 54svh; min-height: 320px; }
   .hero-text p { order: 2; margin: 24px var(--gutter) 18px; }
   .hero-text .btn { order: 3; align-self: stretch; margin: 0 var(--gutter) 36px; text-align: center; }
