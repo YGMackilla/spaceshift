@@ -1,0 +1,82 @@
+/* The guide wheel on the home page. Behaviour lives in guide-wheel.js. */
+.gw { position: relative; z-index: 1; scroll-margin-top: var(--gw-nav, 60px); }
+.gw-stage {
+  position: relative;
+  height: calc(100vh - var(--gw-nav, 60px));
+  height: calc(100svh - var(--gw-nav, 60px));
+  min-height: 540px;
+  overflow: hidden;
+  overflow: clip;
+  /* Light spilling off the edge of the CD */
+  background: radial-gradient(circle at 21% 50%, var(--glow) 30vw, transparent 48vw) var(--blue);
+}
+.gw.is-pinned .gw-stage { position: sticky; top: var(--gw-nav, 60px); }
+
+/* The script makes this section taller after load. Without this, browser Back lands past the guide you left. */
+html { overflow-anchor: none; }
+
+/* The dial is a CD. Its rainbow turns with it. */
+.gw-wheel { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.gw-wheel.is-dragging { cursor: grabbing; }
+.gw-disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #f4f6fa, #c9cfdc 7%, #d9c8ff 13%, #dfe3ec 19%, #b9c1d1 27%, #f8f9fc 34%, #bfe0ff 40%, #d2d8e4 47%, #aeb7c9 55%, #eef1f6 62%, #dcf2c9 67%, #fbeec0 70%, #d5dae5 76%, #b6bed0 84%, #dccdfb 90%, #f8f9fc 96%, #f4f6fa);
+  will-change: transform;
+}
+.gw-disc svg { display: block; width: 100%; height: 100%; }
+.gw-hub { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 50%; background: #dfe5ef; box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
+.gw-hub img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; }
+.gw-hub img.is-on { opacity: 1; }
+.gw-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--gw-tile);
+  height: var(--gw-tile);
+  margin: calc(var(--gw-tile) / -2) 0 0 calc(var(--gw-tile) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #c9cfdc;
+  cursor: inherit;
+  will-change: transform;
+}
+.gw-tile img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); pointer-events: none; }
+.gw-tile:hover img, .gw-tile[aria-selected="true"] img { filter: none; }
+.gw-tile[aria-selected="true"] { z-index: 2; outline: 5px solid #6d35c4; }
+
+/* Heading, selected guide and controls */
+.gw-side { position: absolute; top: 50%; right: var(--gutter); width: 37vw; max-width: 620px; transform: translateY(-50%); }
+.gw-side > h2 { font: 700 1.15rem/1.3 var(--text); letter-spacing: 0; }
+.gw-hint a { font-weight: 600; text-underline-offset: 0.2em; }
+.gw-panel { display: flex; flex-direction: column; margin-top: clamp(20px, 4vh, 44px); }
+.gw-panel h3 { font-variation-settings: "opsz" 48; display: flex; align-items: flex-end; min-height: 2em; font-size: clamp(3rem, 6.3vw, 7rem); line-height: 0.86; letter-spacing: -0.055em; padding-bottom: 0.08em; }
+.gw-panel h3 a { text-decoration: none; }
+.gw-title { min-height: 2.8em; margin: 18px 0 14px; max-width: 34ch; font-size: 1.15rem; line-height: 1.4; }
+.gw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 18px; }
+.gw-controls { display: flex; align-items: center; gap: 8px; margin-top: clamp(18px, 3.5vh, 36px); }
+.gw-step { width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.gw-step:first-child { margin-left: -12px; }
+.gw-step svg { display: block; width: 30px; height: 30px; margin: auto; }
+.gw-step:hover:not(:disabled) { background: #fff; color: var(--ink); }
+.gw-step:disabled { opacity: 0.3; cursor: default; }
+.gw-count { min-width: 4em; font: 400 1.6rem/1 var(--pixel); text-align: center; }
+.gw-spin { min-height: 48px; margin-left: auto; padding: 0 20px; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 600 1rem var(--text); cursor: pointer; }
+.gw-spin:hover { background: #fff; color: var(--ink); }
+
+/* Phones and narrow tablets: guide on top, dial rising from the bottom edge */
+@media (max-width: 860px) {
+  .gw-stage { min-height: 500px; background: radial-gradient(ellipse at 50% 100%, var(--glow) 35%, transparent 72%) var(--blue); }
+  .gw-side { top: 0; left: var(--gutter); right: var(--gutter); width: auto; max-width: none; padding-top: 14px; transform: none; }
+  .gw-hint { font-size: 0.95rem; }
+  .gw-panel { margin-top: 14px; }
+  .gw-panel h3 { min-height: 0; font-size: min(10.9vw, 5rem); white-space: nowrap; }
+  .gw-title { margin: 8px 0; font-size: 1rem; }
+  .gw-actions { margin-top: 10px; }
+  .gw-actions .btn { padding: 12px 22px; }
+  .gw-controls { margin-top: 8px; }
+}
