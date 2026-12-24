@@ -1,4 +1,4 @@
-name: Deploy renterglowup.site to GitHub Pages
+name: Deploy SpaceShift to GitHub Pages
 
 on:
   push:
