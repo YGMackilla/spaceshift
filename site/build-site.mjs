@@ -323,6 +323,17 @@ const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const slices = (src, alt, n, extra = '') =>
   `<div class="slices ${extra}" role="img" aria-label="${attr(alt)}" style="--n:${n}">${Array.from({ length: n }, (_, i) => `<span style="--i:${i}"><img src="${src}" alt="" /></span>`).join('')}</div>`;
 
+// Little extras: a wavy sticker edge and the four-point sparkle.
+const burst = (n, a, b) => {
+  const at = (k, r) => `${(r * Math.cos((k * Math.PI) / n)).toFixed(1)} ${(r * Math.sin((k * Math.PI) / n)).toFixed(1)}`;
+  let d = `M${at(0.5, (a + b) / 2)}`;
+  for (let k = 1; k <= 2 * n; k++) d += `Q${at(k, k % 2 ? b - 3 : a + 3)} ${at(k + 0.5, (a + b) / 2)}`;
+  return `${d}Z`;
+};
+const star = '<svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c2 13 7 18 20 20-13 2-18 7-20 20-2-13-7-18-20-20 13-2 18-7 20-20z" /></svg>';
+const HERO_ALT = 'A bright rental room with a pink inflatable armchair, a fluffy blue rug, a beaded curtain and a CD boombox';
+const BOOK_ALT = 'A pink planner covered in stickers on a fluffy blue rug, with gel pens and CDs';
+
 function layout({ title, description, root = '.', body, head = '', scripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -331,10 +342,10 @@ function layout({ title, description, root = '.', body, head = '', scripts = '' 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title} | SpaceShift</title>
   <meta name="description" content="${attr(description)}" />
-  <meta name="theme-color" content="#d4ff00" />
+  <meta name="theme-color" content="#b9dcff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500..900&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${root}/style.css" />${head}
 </head>
 <body>
@@ -395,11 +406,15 @@ fs.writeFileSync(
   <link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 860px)" />`,
     body: `
   <header class="hero">
-    <h1>Small space, shifted.</h1>
-    ${slices('img/hero.webp', 'A figure in a black suit sits in a bare rental room with a paper lantern for a head', 7).replace(/<img src="img\/hero\.webp" alt="" \/>/g, '<picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture>')}
-    <div class="hero-foot">
+    <div class="hero-text">
+      <h1>Small space, shifted.</h1>
       <p>Upgrades for renters. No drill, no renovation, no landlord drama. Each one takes under 30 minutes and moves out when you do.</p>
       <a class="btn" href="#guides">Spin the wheel</a>
+    </div>
+    <div class="hero-photo">
+      ${slices('img/hero.webp', HERO_ALT, 5).replace(/<img src="img\/hero\.webp" alt="" \/>/g, '<picture><source media="(max-width: 860px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" alt="" /></picture>')}
+      <p class="sticker"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="${burst(14, 49, 41)}" /></svg><span>No drill needed</span></p>
+      ${star}${star}
     </div>
   </header>
 
@@ -436,7 +451,7 @@ fs.writeFileSync(
     </section>
 
     <section class="soon">
-      <img src="img/curtain.webp" srcset="img/curtain-m.webp 1200w, img/curtain.webp 2000w" sizes="100vw" alt="A figure wrapped in a sheer curtain that still hangs from its tension rod" width="2000" height="1329" loading="lazy" />
+      <img src="img/book.webp" alt="${BOOK_ALT}" width="1800" height="1196" loading="lazy" />
       <div>
         <h2>The book is coming</h2>
         <p>The 30-Minute Renter Glow-Up Book &amp; Planner: deposit-safe room resets, zero-drill hacks, and a printable move-in and move-out checklist.</p>
@@ -515,7 +530,7 @@ fs.writeFileSync(
       <div>
         <h1>Room Resets That Actually Stick</h1>
       </div>
-      ${slices('img/curtain-m.webp', 'A figure wrapped in a sheer curtain that still hangs from its tension rod', 5)}
+      ${slices('img/hero-m.webp', HERO_ALT, 5)}
     </header>
     <div class="guide-text">
       <p>SpaceShift started with a simple frustration: most home makeover advice assumes you own the walls, have a garage full of power tools, and can afford to leave upgrades behind when a lease ends.</p>
