@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://renterglowup.site/sitemap.xml
+Sitemap: https://ygmackilla.github.io/spaceshift/sitemap.xml

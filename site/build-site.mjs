@@ -442,13 +442,13 @@ function layout({ title, root = '.', body }) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${title} | Renter Glow-Up</title>
+  <title>${title} | SpaceShift</title>
   <style>${baseCss}</style>
 </head>
 <body>
   <nav>
     <div class="nav-inner">
-      <a class="brand" href="${root}/index.html">Renter Glow-Up</a>
+      <a class="brand" href="${root}/index.html">SpaceShift</a>
       <div class="nav-links">
         <a href="${root}/index.html">Guides</a>
         <a href="${root}/about.html">About</a>
@@ -458,7 +458,7 @@ function layout({ title, root = '.', body }) {
   </nav>
   ${body}
   <footer>
-    <p><strong>@renterglowup</strong> • renterglowup.site</p>
+    <p><strong>SpaceShift</strong> • ygmackilla.github.io/spaceshift</p>
     <p style="margin: 6px 0;">${DISCLOSURE}</p>
     <p><a href="${root}/index.html">Home</a> <a href="${root}/about.html">About</a> <a href="${root}/privacy.html">Privacy &amp; Disclosure</a></p>
   </footer>
@@ -487,7 +487,7 @@ fs.writeFileSync(
     root: '.',
     body: `
   <header>
-    <div class="badge">@renterglowup • Zero-Drill Upgrades</div>
+    <div class="badge">SpaceShift • Zero-Drill Upgrades</div>
     <h1>Small-Space Upgrades for Renters</h1>
     <p>No renovation. No landlord drama. No regrets. Every guide here takes under 30 minutes, protects your security deposit, and packs up when you move.</p>
     <div class="disclosure">${DISCLOSURE}</div>
@@ -541,14 +541,14 @@ for (const p of posts) {
 fs.writeFileSync(
   path.join(siteDir, 'about.html'),
   layout({
-    title: 'About Renter Glow-Up',
+    title: 'About',
     root: '.',
     body: `
   <main class="article-wrap">
-    <div class="card-tag">About @renterglowup</div>
+    <div class="card-tag">About SpaceShift</div>
     <h1>Room Resets That Actually Stick</h1>
-    <p>Renter Glow-Up started with a simple frustration: most home makeover advice assumes you own the walls, have a garage full of power tools, and can afford to leave upgrades behind when a lease ends.</p>
-    <p>Every guide on <strong>renterglowup.site</strong> follows the same deposit-safe rules: zero drilling, zero permanent glue, under 30 minutes to install, and completely reversible on move-out day.</p>
+    <p>SpaceShift started with a simple frustration: most home makeover advice assumes you own the walls, have a garage full of power tools, and can afford to leave upgrades behind when a lease ends.</p>
+    <p>Every guide on <strong>ygmackilla.github.io/spaceshift</strong> follows the same deposit-safe rules: zero drilling, zero permanent glue, under 30 minutes to install, and completely reversible on move-out day.</p>
     <p>Whether you are fixing harsh overhead lighting, rescuing a 6-inch kitchen gap, or hiding ugly rental blinds, our goal is to help your apartment feel like home without risking a dollar of your security deposit.</p>
     <a class="btn" href="index.html">Browse the 14 Guides</a>
   </main>`
@@ -566,26 +566,25 @@ fs.writeFileSync(
     <div class="card-tag">Transparency</div>
     <h1>Affiliate Disclosure &amp; Privacy Policy</h1>
     <p><strong>Amazon Associates Disclosure:</strong> ${DISCLOSURE}</p>
-    <p>When you click a product link on <strong>renterglowup.site</strong> and make a qualifying purchase on Amazon, we may earn a small commission at no extra cost to you. We only feature renter-safe, reversible products that fit our zero-drill guidelines.</p>
+    <p>When you click a product link on <strong>ygmackilla.github.io/spaceshift</strong> and make a qualifying purchase on Amazon, we may earn a small commission at no extra cost to you. We only feature renter-safe, reversible products that fit our zero-drill guidelines.</p>
     <p><strong>Privacy:</strong> This static site does not collect, store, or sell personal data. External links to Amazon or Instagram are governed by those platforms' respective privacy policies.</p>
     <a class="btn btn-outline" href="index.html">&larr; Back to Home</a>
   </main>`
   })
 );
 
-// 5. Deploy & SEO files (CNAME, robots.txt, sitemap.xml)
-fs.writeFileSync(path.join(siteDir, 'CNAME'), 'renterglowup.site\n');
+// 5. Deploy & SEO files (robots.txt, sitemap.xml)
 fs.writeFileSync(
   path.join(siteDir, 'robots.txt'),
-  'User-agent: *\nAllow: /\nSitemap: https://renterglowup.site/sitemap.xml\n'
+  'User-agent: *\nAllow: /\nSitemap: https://ygmackilla.github.io/spaceshift/sitemap.xml\n'
 );
 const urls = [
-  'https://renterglowup.site/',
-  'https://renterglowup.site/about.html',
-  'https://renterglowup.site/privacy.html',
-  ...posts.map(p => `https://renterglowup.site/guides/${p.slug}.html`)
+  'https://ygmackilla.github.io/spaceshift/',
+  'https://ygmackilla.github.io/spaceshift/about.html',
+  'https://ygmackilla.github.io/spaceshift/privacy.html',
+  ...posts.map(p => `https://ygmackilla.github.io/spaceshift/guides/${p.slug}.html`)
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(siteDir, 'sitemap.xml'), sitemap);
 
-console.log(`Built index.html, about.html, privacy.html, CNAME, robots.txt, sitemap.xml, and ${posts.length} guide pages in site/guides/.`);
+console.log(`Built index.html, about.html, privacy.html, robots.txt, sitemap.xml, and ${posts.length} guide pages in site/guides/.`);
