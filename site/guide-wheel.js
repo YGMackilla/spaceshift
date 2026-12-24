@@ -32,14 +32,14 @@
   const clamp = (v) => Math.min(last, Math.max(0, v));
 
   const arrow = (d) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const stage = root.querySelector('.gw-stage');
   stage.insertAdjacentHTML('afterbegin', `
     <div class="gw-wheel">
       <div class="gw-disc"><svg viewBox="-100 -100 200 200" fill="none" aria-hidden="true">
         <circle r="98.6" stroke="#fff" stroke-width="1.6"/>
-        <circle r="96" stroke="#1d2b5c" stroke-width="1.6" pathLength="150" stroke-dasharray=".12 .88" stroke-dashoffset=".06" opacity=".55"/>
-        <circle r="95.4" stroke="#ff4fa6" stroke-width="3" pathLength="15" stroke-dasharray=".03 .97" stroke-dashoffset=".015"/>
+        <circle r="96" stroke="#14162b" stroke-width="1.6" pathLength="150" stroke-dasharray=".12 .88" stroke-dashoffset=".06" opacity=".55"/>
+        <circle r="95.4" stroke="#ff5cab" stroke-width="3" pathLength="15" stroke-dasharray=".03 .97" stroke-dashoffset=".015"/>
         <circle r="70" stroke="#fff" stroke-width=".5" opacity=".7"/><circle r="84" stroke="#fff" stroke-width=".4" opacity=".6"/>
       </svg></div>
       <div class="gw-hub"><img alt=""><img alt=""></div>
@@ -103,11 +103,11 @@
       const side = $('.gw-side');
       const top = side.offsetTop + side.offsetHeight;
       discR = Math.min(520, Math.max(330, w * 0.92));
-      tile = discR * 0.29;
+      tile = discR * 0.31;
       geo = { cx: w / 2, cy: top + 16 + discR, r: discR * 0.77, base: -90 };
     } else {
       discR = Math.min(h * 0.66, w * 0.37);
-      tile = discR * 0.28;
+      tile = discR * 0.29;
       geo = { cx: w * 0.21, cy: h / 2, r: discR * 0.775, base: 0 };
     }
     root.style.setProperty('--gw-tile', `${Math.round(tile)}px`);
