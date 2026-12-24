@@ -65,7 +65,7 @@ html { overflow-anchor: none; }
   .gw-side { top: 0; left: var(--gutter); right: var(--gutter); width: auto; max-width: none; padding-top: 14px; transform: none; }
   .gw-hint { font-size: 0.95rem; }
   .gw-panel { margin-top: 14px; }
-  .gw-panel h3 { min-height: 0; font-size: min(12.4vw, 5rem); white-space: nowrap; }
+  .gw-panel h3 { min-height: 0; font-size: min(10.9vw, 5rem); white-space: nowrap; }
   .gw-title { min-height: 4.2em; margin-top: 8px; font-size: 1rem; }
   .gw-actions { margin-top: 10px; }
   .gw-actions .btn { padding: 12px 22px; }
