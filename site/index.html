@@ -279,13 +279,14 @@
   }
   footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
 </style>
+  <link rel="stylesheet" href="./guide-wheel.css" />
 </head>
 <body>
   <nav>
     <div class="nav-inner">
       <a class="brand" href="./index.html">SpaceShift</a>
       <div class="nav-links">
-        <a href="./index.html">Guides</a>
+        <a href="#guides">Guides</a>
         <a href="./about.html">About</a>
         <a href="./privacy.html">Disclosure &amp; Privacy</a>
       </div>
@@ -303,12 +304,20 @@
       <span>✓ 100% Reversible</span>
     </div>
     <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; margin-bottom:22px;">
-      <a class="btn" href="#guides">Browse 14 Deposit-Safe Guides ↓</a>
+      <a class="btn" href="#guides">Spin the guide wheel ↓</a>
       <span class="disclosure" style="margin:0;">As an Amazon Associate, I earn from qualifying purchases.</span>
     </div>
     <img id="hero-parallax" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80" alt="Warm, cozy small-space apartment living room with deposit-safe lighting and decor" width="1040" height="340" style="width:100%; max-width:960px; height:280px; object-fit:cover; border-radius:18px; box-shadow:0 16px 36px rgba(26,33,29,0.12); display:block; margin:0 auto; will-change:transform;" />
   </header>
-  <main>
+  <section class="gw" id="guides" aria-labelledby="gw-title">
+    <div class="gw-stage">
+      <div class="gw-side">
+        <h2 id="gw-title">Spin to your next fix</h2>
+        <p class="gw-hint">Scroll or drag to turn the wheel. Tap a picture to jump to it, or <a href="#all-guides">see the full list</a>.</p>
+      </div>
+    </div>
+  </section>
+  <main style="padding-top:56px;">
     <section class="kdp-banner">
       <div>
         <h2>The 30-Minute Renter Glow-Up Book &amp; Planner: Coming Soon</h2>
@@ -336,7 +345,7 @@
         <span>Washable rugs, clamp trays &amp; spa dispensers</span>
       </a>
     </div>
-    <div class="section-header" id="guides">
+    <div class="section-header" id="all-guides" style="scroll-margin-top:110px;">
       <h2 class="section-title">14 Deposit-Safe Room Reset Guides</h2>
       <div class="filter-bar" role="group" aria-label="Filter guides by category">
         <button class="filter-btn active" data-filter="all">All (14)</button>
@@ -586,5 +595,6 @@
       }, { passive: true });
     }
   </script>
+  <script src="./guide-wheel.js"></script>
 </body>
 </html>
